@@ -95,3 +95,39 @@ def get_seed_facts_summary() -> dict:
         ],
         "tpo_head": "Prof. Nilesh S. Totla"
     }
+
+
+def format_prompt_with_context(context_snippet: str, query: str) -> str:
+    """
+    Assembles a grounded user prompt containing institutional context references.
+
+    Args:
+        context_snippet: Verified factual passages retrieved from RAG.
+        query: User's original natural language question.
+
+    Returns:
+        str: Grounded prompt template ready for model execution.
+    """
+    clean_context = context_snippet.strip() if context_snippet else "No relevant institutional documents found."
+    return f"Context Information:\n{clean_context}\n\nUser Question: {query.strip()}"
+
+
+def is_valid_department_query(query: str) -> bool:
+    """
+    Predicate determining if an inquiry explicitly targets an institutional department.
+
+    Args:
+        query: User search query.
+
+    Returns:
+        bool: True if query references one of the official departments, False otherwise.
+    """
+    if not query:
+        return False
+    q_lower = query.lower()
+    depts = [
+        "computer", "comp", "information technology", "it", "ai", "artificial intelligence",
+        "data science", "telecommunication", "e&tc", "civil", "mechanical", "mech", "mca"
+    ]
+    return any(d in q_lower for d in depts)
+
