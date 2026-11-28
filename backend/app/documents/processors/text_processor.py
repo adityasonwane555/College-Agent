@@ -148,3 +148,42 @@ class TextProcessor(BaseProcessor):
             warnings=warnings,
             processing_duration_seconds=round(duration, 3)
         )
+
+
+def is_markdown_heading(line: str) -> bool:
+    """
+    Checks if a text line starts with standard Markdown header syntax.
+
+    Args:
+        line: Raw text line string.
+
+    Returns:
+        bool: True if line begins with '#', False otherwise.
+    """
+    if not line or not isinstance(line, str):
+        return False
+    return bool(re.match(r'^\s*#{1,6}\s+\S', line))
+
+
+def clean_markdown_formatting(text: str) -> str:
+    """
+    Removes Markdown styling characters (bold, italics, inline code, links) to produce clean plain text.
+
+    Args:
+        text: Formatted Markdown string.
+
+    Returns:
+        str: Plain text without Markdown markup syntax.
+    """
+    if not text:
+        return ""
+    # Remove links [text](url) -> text
+    cleaned = re.sub(r'\[([^\]]+)\]\([^\)]+\)', r'\1', text)
+    # Remove headers #
+    cleaned = re.sub(r'^\s*#{1,6}\s*', '', cleaned, flags=re.MULTILINE)
+    # Remove bold/italics * and _
+    cleaned = re.sub(r'[*_]{1,3}([^*_]+)[*_]{1,3}', r'\1', cleaned)
+    # Remove inline backticks `code`
+    cleaned = re.sub(r'`([^`]+)`', r'\1', cleaned)
+    return cleaned.strip()
+
