@@ -96,3 +96,51 @@ def is_grounded(response_text: str, verified_facts: List[Dict[str, Any]]) -> boo
     """
     _, corrections = verify_response_grounding(response_text, verified_facts)
     return len(corrections) == 0
+
+
+def normalize_date_string(date_str: str) -> str:
+    """
+    Normalizes English calendar date strings by removing ordinal suffixes.
+
+    Args:
+        date_str: Raw date expression (e.g., '15th December 2026').
+
+    Returns:
+        str: Normalized date string (e.g., '15 december 2026').
+    """
+    if not date_str or not isinstance(date_str, str):
+        return ""
+    clean = date_str.lower().strip()
+    return re.sub(r'(\d+)(?:st|nd|rd|th)\b', r'\1', clean)
+
+
+def extract_temporal_references(text: str) -> List[str]:
+    """
+    Extracts all formal calendar dates referenced within candidate text.
+
+    Args:
+        text: Arbitrary response text.
+
+    Returns:
+        List[str]: List of matched date strings.
+    """
+    if not text:
+        return []
+    pattern = r'\b\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b'
+    return re.findall(pattern, text, flags=re.IGNORECASE)
+
+
+def compute_grounding_confidence(corrections: List[str]) -> float:
+    """
+    Calculates a factual grounding confidence score based on audit corrections.
+
+    Args:
+        corrections: List of discrepancies logged during grounding verification.
+
+    Returns:
+        float: Confidence score in range [0.0, 1.0].
+    """
+    if not corrections:
+        return 1.0
+    return max(0.0, round(1.0 - (len(corrections) * 0.25), 2))
+
