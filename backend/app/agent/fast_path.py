@@ -528,3 +528,37 @@ def list_fast_path_intents() -> List[str]:
         "Canteen & Student Amenities",
         "Library Membership & Book Bank"
     ]
+
+
+def is_fast_path_query(user_query: str) -> bool:
+    """
+    Lightweight predicate determining if a user query can be satisfied by the fast-path engine.
+
+    Args:
+        user_query: Raw user utterance string.
+
+    Returns:
+        bool: True if query resolves via fast-path without LLM execution, False otherwise.
+    """
+    if not user_query or not isinstance(user_query, str):
+        return False
+    return resolve_fast_path(user_query) is not None
+
+
+def format_fast_path_summary(result: Dict[str, Any]) -> str:
+    """
+    Generates a concise summary description of a fast-path resolution dictionary.
+
+    Args:
+        result: Dictionary returned by resolve_fast_path.
+
+    Returns:
+        str: Summary with snippet preview and citation count.
+    """
+    if not result:
+        return "No fast-path resolution."
+    resp = result.get("response", "")
+    citations = result.get("citations", [])
+    preview = resp[:60] + "..." if len(resp) > 60 else resp
+    return f"[Fast-Path] {len(citations)} citations: \"{preview}\""
+
