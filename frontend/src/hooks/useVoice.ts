@@ -29,6 +29,35 @@ interface UseVoiceOptions {
   onError: (errMessage: string) => void;
 }
 
+/**
+ * Detects whether the browser client environment supports the MediaDevices audio capture API.
+ */
+export const isMediaDevicesSupported = (): boolean => {
+  return typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+};
+
+/**
+ * Detects whether the browser client environment supports the Web Speech Synthesis API.
+ */
+export const isSpeechSynthesisSupported = (): boolean => {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+};
+
+/**
+ * Returns default conversational audio configuration values.
+ */
+export const getDefaultVoiceConfig = (): {
+  inputSource: 'robot' | 'laptop';
+  outputTarget: 'robot' | 'laptop' | 'both';
+  language: string;
+} => {
+  return {
+    inputSource: 'laptop',
+    outputTarget: 'both',
+    language: 'en-IN'
+  };
+};
+
 export function useVoice({ onTranscriptionComplete, onStateChange, onError }: UseVoiceOptions) {
   const [isRecording, setIsRecording] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
