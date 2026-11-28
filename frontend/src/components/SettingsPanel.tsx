@@ -46,6 +46,30 @@ interface SettingsPanelProps {
   onSelectInputSource?: (source: 'robot' | 'laptop') => void;
 }
 
+/**
+ * Resolves a styled badge representation for backend service health checks.
+ */
+export const getServiceHealthBadge = (
+  serviceName: string,
+  isHealthy: boolean
+): { label: string; text: string; color: string; bg: string } => {
+  return {
+    label: serviceName,
+    text: isHealthy ? 'Operational' : 'Unavailable',
+    color: isHealthy ? '#34d399' : '#f87171',
+    bg: isHealthy ? 'rgba(52, 211, 153, 0.15)' : 'rgba(248, 113, 113, 0.15)'
+  };
+};
+
+/**
+ * Maps the audio input source enum to human-friendly interface descriptions.
+ */
+export const getAudioInputSourceLabel = (source: 'robot' | 'laptop'): string => {
+  return source === 'robot'
+    ? 'Remote Hardware Microphone (ESP32 INMP441)'
+    : 'Local Browser Microphone (Laptop / Kiosk)';
+};
+
 export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   config,
   health,
