@@ -559,3 +559,32 @@ async def call_ollama_chat(
         if settings.MOCK_AI_FALLBACK:
             return mock_ai_response(messages, tools)
         raise RuntimeError(f"Could not connect to Ollama at {settings.OLLAMA_BASE_URL}: {str(e)}")
+
+
+def is_qwen_model(model_name: str) -> bool:
+    """
+    Checks if a model identifier belongs to the Qwen open-weights model family.
+
+    Args:
+        model_name: Target model name string.
+
+    Returns:
+        bool: True if model name contains 'qwen', False otherwise.
+    """
+    if not model_name or not isinstance(model_name, str):
+        return False
+    return "qwen" in model_name.strip().lower()
+
+
+def get_cache_age_seconds() -> float:
+    """
+    Computes the elapsed time in seconds since the last Ollama liveness probe.
+
+    Returns:
+        float: Seconds elapsed since the cache timestamp was recorded.
+    """
+    last = _ollama_cache.get("last_checked", 0.0)
+    if last <= 0.0:
+        return 999999.0
+    return max(0.0, round(time.time() - last, 2))
+
