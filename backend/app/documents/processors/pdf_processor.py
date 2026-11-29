@@ -111,3 +111,27 @@ class PdfProcessor(BaseProcessor):
             warnings=list(set(warnings)),
             processing_duration_seconds=round(duration, 3)
         )
+
+
+def is_pypdf_installed() -> bool:
+    """
+    Checks whether the PyPDF library is available in the current Python environment.
+
+    Returns:
+        bool: True if PyPDF is successfully imported, False otherwise.
+    """
+    return PYPDF_AVAILABLE
+
+
+def format_page_marker(page_number: int) -> str:
+    """
+    Formats an unambiguous synthetic page demarcation line for multi-page documents.
+
+    Args:
+        page_number: 1-indexed page number.
+
+    Returns:
+        str: Formatted marker string (e.g. '--- Page 1 ---').
+    """
+    return f"--- Page {max(1, int(page_number))} ---"
+
