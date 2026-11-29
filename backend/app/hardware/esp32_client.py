@@ -410,3 +410,38 @@ class ESP32Client:
 
 
 esp32_client = ESP32Client()
+
+
+def is_valid_ipv4_address(ip_str: str) -> bool:
+    """
+    Validates whether a string conforms to the standard dotted-decimal IPv4 address format.
+
+    Args:
+        ip_str: Candidate IP string.
+
+    Returns:
+        bool: True if valid IPv4 octets, False otherwise.
+    """
+    if not ip_str or not isinstance(ip_str, str):
+        return False
+    parts = ip_str.strip().split(".")
+    if len(parts) != 4:
+        return False
+    for p in parts:
+        if not p.isdigit() or not (0 <= int(p) <= 255):
+            return False
+    return True
+
+
+def format_audio_stream_endpoint(base_url: str) -> str:
+    """
+    Constructs the canonical HTTP audio streaming URL for the ESP32 MAX98357A DAC.
+
+    Args:
+        base_url: Base HTTP address of the microcontroller.
+
+    Returns:
+        str: Full streaming URL (e.g. 'http://192.168.1.100/audio/stream').
+    """
+    return f"{base_url.rstrip('/')}/audio/stream"
+
