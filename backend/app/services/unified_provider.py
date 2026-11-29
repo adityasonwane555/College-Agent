@@ -238,3 +238,38 @@ class UnifiedProviderManager:
 
 
 provider_manager = UnifiedProviderManager()
+
+
+def is_registered_provider(provider_name: str) -> bool:
+    """
+    Validates whether a provider identifier is supported by the unified provider manager.
+
+    Args:
+        provider_name: Lowercase provider identifier string.
+
+    Returns:
+        bool: True if recognized ("ollama", "gemini", "groq"), False otherwise.
+    """
+    if not provider_name or not isinstance(provider_name, str):
+        return False
+    return provider_name.strip().lower() in {"ollama", "gemini", "groq"}
+
+
+def format_provider_health_summary(health_map: Dict[str, ProviderHealth]) -> str:
+    """
+    Produces a single-line readable health summary across all tracked model providers.
+
+    Args:
+        health_map: Dictionary mapping provider keys to ProviderHealth models.
+
+    Returns:
+        str: Comma-separated status string (e.g., "gemini: UP, ollama: UP, groq: DOWN").
+    """
+    if not health_map:
+        return "No provider health records available."
+    entries = []
+    for name, ph in sorted(health_map.items()):
+        status = "UP" if ph.is_available else "DOWN"
+        entries.append(f"{name}: {status}")
+    return ", ".join(entries)
+
