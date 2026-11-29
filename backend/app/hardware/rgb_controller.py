@@ -388,3 +388,35 @@ def get_led_status() -> Dict[str, Any]:
 def get_valid_led_states() -> list:
     """Convenience helper to get valid LED states from the global rgb_controller singleton."""
     return rgb_controller.get_valid_states()
+
+
+def is_valid_rgb_state(state: str) -> bool:
+    """
+    Validates whether a state name is a recognized hardware LED lighting pattern.
+
+    Args:
+        state: State identifier string.
+
+    Returns:
+        bool: True if state is in VALID_STATES, False otherwise.
+    """
+    if not state or not isinstance(state, str):
+        return False
+    return state.strip().upper() in VALID_STATES
+
+
+def format_rgb_hex(r: int, g: int, b: int) -> str:
+    """
+    Converts 8-bit integer RGB components into a standard CSS hexadecimal color string.
+
+    Args:
+        r: Red component (0-255).
+        g: Green component (0-255).
+        b: Blue component (0-255).
+
+    Returns:
+        str: Formatted hex string (e.g. '#00f0ff').
+    """
+    clamp = lambda v: max(0, min(255, int(v)))
+    return f"#{clamp(r):02x}{clamp(g):02x}{clamp(b):02x}"
+
