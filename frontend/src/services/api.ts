@@ -408,5 +408,33 @@ export const api = {
     const res = await fetch(`${API_BASE}/hardware/esp32-health`);
     if (!res.ok) throw new Error('Failed to fetch ESP32 health');
     return res.json();
+  },
+
+  /**
+   * Performs a rapid probe to check if the backend API service is responsive.
+   */
+  async pingBackend(): Promise<boolean> {
+    try {
+      const res = await fetch(`${API_BASE}/health`, { method: 'GET', signal: AbortSignal.timeout(1500) });
+      return res.ok;
+    } catch {
+      return false;
+    }
   }
 };
+
+/**
+ * Validates whether a given host string represents the local machine.
+ */
+export const isLocalHost = (host: string): boolean => {
+  return host === 'localhost' || host === '127.0.0.1' || host === '::1';
+};
+
+/**
+ * Formats an API endpoint path guaranteeing clean URL joining without duplicate slashes.
+ */
+export const formatApiUrl = (endpoint: string): string => {
+  const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  return `${API_BASE}${cleanEndpoint}`;
+};
+
