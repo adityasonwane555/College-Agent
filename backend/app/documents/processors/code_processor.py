@@ -119,3 +119,63 @@ class CodeProcessor(BaseProcessor):
             processing_duration_seconds=round(duration, 3)
         )
 
+
+def is_supported_code_extension(extension: str) -> bool:
+    """
+    Checks whether a file extension is recognized in the supported source code language map.
+
+    Args:
+        extension: Lowercase extension with or without leading dot.
+
+    Returns:
+        bool: True if mapped in LANGUAGE_MAP, False otherwise.
+    """
+    if not extension or not isinstance(extension, str):
+        return False
+    clean_ext = extension.strip().lstrip(".").lower()
+    return clean_ext in LANGUAGE_MAP
+
+
+def detect_code_language(filename: str) -> str:
+    """
+    Infers the programming or configuration language identifier from a filename.
+
+    Args:
+        filename: File name or path string.
+
+    Returns:
+        str: Canonical language name from LANGUAGE_MAP or 'source_code' fallback.
+    """
+    if not filename or not isinstance(filename, str):
+        return "source_code"
+    lower_name = Path(filename).name.lower()
+    if lower_name.endswith(".env.example") or lower_name == "env.example":
+        return LANGUAGE_MAP["env.example"]
+    ext = Path(lower_name).suffix.lstrip(".")
+    return LANGUAGE_MAP.get(ext, "source_code")
+
+
+def extract_code_symbols(source_text: str, limit: int = 20) -> List[str]:
+    """
+    Extracts top-level function, class, and constant declarations from raw source text.
+
+    Args:
+        source_text: Plain source code text.
+        limit: Maximum number of symbols to return (default: 20).
+
+    Returns:
+        List[str]: Truncated signature lines.
+    """
+    if not source_text:
+        return []
+    prefixes = ("def ", "class ", "function ", "const ")
+    symbols: List[str] = []
+    for line in source_text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(prefixes):
+            symbols.append(stripped[:80])
+            if len(symbols) >= limit:
+                break
+    return symbols
+
+
