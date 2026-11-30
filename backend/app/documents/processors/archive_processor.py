@@ -196,3 +196,41 @@ class ArchiveProcessor(BaseProcessor):
                 processing_duration_seconds=round(duration, 3)
             )
 
+
+def is_within_archive_limits(file_count: int, total_bytes: int) -> bool:
+    """
+    Validates extracted archive metrics against anti-Zip-bomb count and size ceilings.
+
+    Args:
+        file_count: Number of member entries in the archive.
+        total_bytes: Aggregate uncompressed byte size.
+
+    Returns:
+        bool: True if within safe boundaries, False if limits exceeded.
+    """
+    if file_count < 0 or total_bytes < 0:
+        return False
+    return file_count <= MAX_ARCHIVE_FILE_COUNT and total_bytes <= MAX_ARCHIVE_EXPAND_BYTES
+
+
+def format_archive_manifest(filename: str, files: List[Dict[str, Any]], total_bytes: int) -> str:
+    """
+    Builds a readable manifest listing of archive entries and total decompressed size.
+
+    Args:
+        filename: Archive file name.
+        files: List of dicts with 'name' and 'size' keys.
+        total_bytes: Total uncompressed size in bytes.
+
+    Returns:
+        str: Multi-line human-readable manifest string.
+    """
+    lines = [
+        f"Archive: {filename}",
+        f"Contained Files ({len(files)} files, {round(total_bytes / 1024, 1)} KB total):"
+    ]
+    for entry in files:
+        lines.append(f"- {entry.get('name', 'unknown')} ({entry.get('size', 0)} bytes)")
+    return "\n".join(lines)
+
+
