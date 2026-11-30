@@ -140,3 +140,30 @@ class PresentationProcessor(BaseProcessor):
             warnings=list(set(warnings)),
             processing_duration_seconds=round(duration, 3)
         )
+
+
+def is_pptx_installed() -> bool:
+    """
+    Indicates whether python-pptx is installed for PowerPoint extraction.
+
+    Returns:
+        bool: True if python-pptx is available, False otherwise.
+    """
+    return PPTX_AVAILABLE
+
+
+def format_slide_header(slide_number: int, title: str = "") -> str:
+    """
+    Formats a standardized slide demarcation header for extracted presentation text.
+
+    Args:
+        slide_number: 1-indexed slide number.
+        title: Optional slide title string.
+
+    Returns:
+        str: Formatted header string (e.g. '=== Slide 1: Overview ===').
+    """
+    clean_num = max(1, int(slide_number))
+    clean_title = title.strip() if title and title.strip() else f"Slide {clean_num}"
+    return f"=== Slide {clean_num}: {clean_title} ==="
+
