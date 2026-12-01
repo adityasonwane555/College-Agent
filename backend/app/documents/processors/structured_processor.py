@@ -122,3 +122,33 @@ class StructuredDataProcessor(BaseProcessor):
             warnings=list(set(warnings)),
             processing_duration_seconds=round(duration, 3)
         )
+
+
+def is_yaml_installed() -> bool:
+    """
+    Indicates whether the PyYAML parser library is available in the environment.
+
+    Returns:
+        bool: True if PyYAML is installed, False otherwise.
+    """
+    return YAML_AVAILABLE
+
+
+def is_valid_json_string(raw_text: str) -> bool:
+    """
+    Checks whether an input string parses cleanly as valid JSON.
+
+    Args:
+        raw_text: Candidate JSON text payload.
+
+    Returns:
+        bool: True if syntactically valid JSON, False otherwise.
+    """
+    if not raw_text or not isinstance(raw_text, str):
+        return False
+    try:
+        json.loads(raw_text)
+        return True
+    except Exception:
+        return False
+
