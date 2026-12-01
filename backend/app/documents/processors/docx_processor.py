@@ -118,3 +118,28 @@ class DocxProcessor(BaseProcessor):
             warnings=list(set(warnings)),
             processing_duration_seconds=round(duration, 3)
         )
+
+
+def is_docx_supported() -> bool:
+    """
+    Indicates whether the python-docx package is available for DOCX parsing.
+
+    Returns:
+        bool: True if python-docx is installed, False otherwise.
+    """
+    return DOCX_AVAILABLE
+
+
+def format_docx_table_row(cells: List[str]) -> str:
+    """
+    Linearizes a table row's cell strings into a readable pipe-delimited entry.
+
+    Args:
+        cells: List of raw string cell contents from a DOCX table row.
+
+    Returns:
+        str: Cleaned pipe-separated row text, or empty string if all cells are blank.
+    """
+    cleaned = [str(cell).strip() for cell in cells if cell is not None and str(cell).strip()]
+    return " | ".join(cleaned)
+
