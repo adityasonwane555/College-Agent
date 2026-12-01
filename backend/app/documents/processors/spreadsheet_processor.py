@@ -227,3 +227,45 @@ class SpreadsheetProcessor(BaseProcessor):
             warnings=list(set(warnings)),
             processing_duration_seconds=round(duration, 3)
         )
+
+
+def is_openpyxl_installed() -> bool:
+    """
+    Indicates whether the openpyxl library is installed for Excel workbook parsing.
+
+    Returns:
+        bool: True if openpyxl is available, False otherwise.
+    """
+    return OPENPYXL_AVAILABLE
+
+
+def detect_delimiter(extension: str) -> str:
+    """
+    Resolves the column delimiter character for delimited text spreadsheets.
+
+    Args:
+        extension: Lowercase file extension with or without leading dot.
+
+    Returns:
+        str: Tab character for TSV files, comma otherwise.
+    """
+    clean_ext = extension.strip().lstrip(".").lower() if extension else ""
+    return "\t" if clean_ext == "tsv" else ","
+
+
+def format_record_sentence(row_idx: int, record: Dict[str, Any]) -> str:
+    """
+    Serializes a key-value spreadsheet row dictionary into a descriptive RAG sentence.
+
+    Args:
+        row_idx: 1-indexed row identifier.
+        record: Mapping of column header names to cell values.
+
+    Returns:
+        str: Human-readable structured record string.
+    """
+    parts = [f"{k}: {str(v).strip()}" for k, v in record.items() if v is not None and str(v).strip()]
+    if not parts:
+        return ""
+    return f"Record #{row_idx}: " + "; ".join(parts)
+
