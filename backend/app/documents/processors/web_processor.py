@@ -126,3 +126,35 @@ class WebMarkupProcessor(BaseProcessor):
             processing_duration_seconds=round(duration, 3)
         )
 
+
+def is_beautifulsoup_installed() -> bool:
+    """
+    Indicates whether BeautifulSoup4 is installed for HTML/XML DOM extraction.
+
+    Returns:
+        bool: True if bs4 is available, False otherwise.
+    """
+    return BS4_AVAILABLE
+
+
+def strip_html_tags(raw_html: str) -> str:
+    """
+    Extracts clean plain text from an HTML markup snippet with fallback sanitization.
+
+    Args:
+        raw_html: Raw HTML string.
+
+    Returns:
+        str: Normalized plain text stripped of markup tags.
+    """
+    if not raw_html or not isinstance(raw_html, str):
+        return ""
+    if BS4_AVAILABLE:
+        soup = BeautifulSoup(raw_html, "html.parser")
+        for tag in soup(["script", "style", "noscript"]):
+            tag.extract()
+        return " ".join(soup.get_text(separator=" ").split())
+    import re
+    return " ".join(re.sub(r"<[^>]+>", " ", raw_html).split())
+
+
