@@ -148,5 +148,37 @@ class ProcessorRegistry:
                 processing_duration_seconds=0.0
             )
 
+    def get_processor_count(self) -> int:
+        """
+        Returns the number of registered document format processors.
+
+        Returns:
+            int: Active processor count in registry.
+        """
+        return len(self._processors)
+
+    def get_supported_document_types(self) -> List[str]:
+        """
+        Returns a deduplicated sorted list of canonical DocumentType values supported by the registry.
+
+        Returns:
+            List[str]: Supported document type strings.
+        """
+        return sorted(list({p.document_type.value for p in self._processors}))
+
 
 processor_registry = ProcessorRegistry()
+
+
+def is_format_supported(filepath_or_ext: str | Path) -> bool:
+    """
+    Convenience check indicating whether the global processor_registry supports a format.
+
+    Args:
+        filepath_or_ext: Target file path or file extension string.
+
+    Returns:
+        bool: True if a registered processor can handle the format, False otherwise.
+    """
+    return processor_registry.is_supported(filepath_or_ext)
+
