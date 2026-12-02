@@ -107,3 +107,35 @@ class AudioProcessor(BaseProcessor):
             processing_duration_seconds=round(duration, 3)
         )
 
+
+def is_supported_audio_extension(extension: str) -> bool:
+    """
+    Checks whether a file extension is recognized as a supported spoken audio format.
+
+    Args:
+        extension: Lowercase extension with or without leading dot.
+
+    Returns:
+        bool: True if format is handled by AudioProcessor, False otherwise.
+    """
+    if not extension or not isinstance(extension, str):
+        return False
+    clean_ext = extension.strip().lstrip(".").lower()
+    return clean_ext in {"wav", "mp3", "m4a", "flac", "ogg"}
+
+
+def format_audio_transcript_summary(filename: str, transcript: str) -> str:
+    """
+    Formats an audio file transcript into a consistent searchable summary block.
+
+    Args:
+        filename: Original audio filename.
+        transcript: Transcribed and sanitized speech text.
+
+    Returns:
+        str: Formatted document passage ready for vector chunking.
+    """
+    cleaned = transcript.strip() if transcript and transcript.strip() else "[No speech detected in audio file]"
+    return f"Audio Recording: {filename}\n\nTranscript:\n{cleaned}"
+
+
