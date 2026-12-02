@@ -141,3 +141,30 @@ class ImageProcessor(BaseProcessor):
             processing_duration_seconds=round(duration, 3)
         )
 
+
+def is_ocr_engine_ready() -> bool:
+    """
+    Checks whether both Pillow and pytesseract dependencies are available for OCR extraction.
+
+    Returns:
+        bool: True if full image metadata and OCR pipeline is ready, False otherwise.
+    """
+    return PILLOW_AVAILABLE and PYTESSERACT_AVAILABLE
+
+
+def format_image_dimensions(width: int, height: int) -> str:
+    """
+    Formats pixel width and height measurements into a standard WxH resolution label.
+
+    Args:
+        width: Image width in pixels.
+        height: Image height in pixels.
+
+    Returns:
+        str: Formatted dimension string (e.g., '1920x1080'), or 'unknown' if invalid.
+    """
+    if width <= 0 or height <= 0:
+        return "unknown"
+    return f"{int(width)}x{int(height)}"
+
+
