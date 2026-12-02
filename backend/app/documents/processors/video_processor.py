@@ -82,3 +82,35 @@ class VideoProcessor(BaseProcessor):
             processing_duration_seconds=round(duration, 3)
         )
 
+
+def is_supported_video_extension(extension: str) -> bool:
+    """
+    Checks whether a file extension is recognized as a supported video container format.
+
+    Args:
+        extension: Lowercase extension with or without leading dot.
+
+    Returns:
+        bool: True if handled by VideoProcessor, False otherwise.
+    """
+    if not extension or not isinstance(extension, str):
+        return False
+    clean_ext = extension.strip().lstrip(".").lower()
+    return clean_ext in {"mp4", "mov", "mkv", "webm"}
+
+
+def format_video_size_mb(size_bytes: int) -> str:
+    """
+    Converts a raw byte count into a human-readable megabyte size string.
+
+    Args:
+        size_bytes: File size in bytes.
+
+    Returns:
+        str: Size formatted to two decimal places with 'MB' suffix.
+    """
+    if size_bytes < 0:
+        return "0.00MB"
+    return f"{size_bytes / (1024 * 1024):.2f}MB"
+
+
