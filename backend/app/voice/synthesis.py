@@ -514,3 +514,31 @@ def cleanup_old_audio_files(max_age_seconds: int = 3600) -> int:
         except Exception:
             pass
     return deleted
+
+
+def get_audio_cache_file_count() -> int:
+    """
+    Counts cached synthesized audio files (.wav and .mp3) currently in AUDIO_DIR.
+
+    Returns:
+        int: Total number of cached TTS audio files on disk.
+    """
+    if not AUDIO_DIR.exists():
+        return 0
+    return len(list(AUDIO_DIR.glob("*.wav"))) + len(list(AUDIO_DIR.glob("*.mp3")))
+
+
+def is_valid_tts_engine(engine_name: str) -> bool:
+    """
+    Validates whether a TTS engine identifier is supported by the synthesis pipeline.
+
+    Args:
+        engine_name: Case-insensitive engine identifier.
+
+    Returns:
+        bool: True if recognized ('edge', 'fish', 'piper', 'auto'), False otherwise.
+    """
+    if not engine_name or not isinstance(engine_name, str):
+        return False
+    return engine_name.strip().lower() in {"edge", "fish", "piper", "auto"}
+
