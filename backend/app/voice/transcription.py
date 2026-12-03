@@ -272,3 +272,24 @@ def reset_stt_cache():
     """Clears cached Whisper model instance to allow re-initialization with new parameters."""
     global _whisper_model
     _whisper_model = None
+
+
+def is_model_loaded() -> bool:
+    """
+    Checks whether the Faster-Whisper model is actively loaded in memory.
+
+    Returns:
+        bool: True if a model instance is cached and ready, False otherwise.
+    """
+    return _whisper_model is not None and _whisper_model is not False
+
+
+def get_supported_stt_languages() -> list[str]:
+    """
+    Returns canonical ISO language codes prioritized for campus speech recognition.
+
+    Returns:
+        list[str]: Supported language tags (English, Hindi, Marathi).
+    """
+    return ["en", "hi", "mr"]
+
