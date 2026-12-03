@@ -247,3 +247,24 @@ async def call_groq_chat(
     except Exception as e:
         logger.warning(f"[Groq] Unexpected error: {e}")
         raise
+
+
+def get_groq_remaining_cooldown() -> float:
+    """
+    Returns remaining rate-limit cooldown seconds for Groq Cloud API.
+
+    Returns:
+        float: Seconds remaining in backoff window, or 0.0 if clear.
+    """
+    return max(0.0, round(_groq_rate_limited_until - time.time(), 2))
+
+
+def is_groq_rate_limited() -> bool:
+    """
+    Predicate indicating whether Groq requests are currently blocked by a rate-limit cooldown.
+
+    Returns:
+        bool: True if inside active 429 cooldown window, False otherwise.
+    """
+    return time.time() < _groq_rate_limited_until
+
