@@ -384,3 +384,24 @@ INSTRUCTIONS:
         "is_gemini": True,
         "is_web_research": True
     }
+
+
+def get_gemini_remaining_cooldown() -> float:
+    """
+    Returns remaining rate-limit cooldown seconds for Google Gemini API.
+
+    Returns:
+        float: Seconds remaining in backoff window, or 0.0 if clear.
+    """
+    return max(0.0, round(_gemini_rate_limited_until - time.time(), 2))
+
+
+def is_gemini_rate_limited() -> bool:
+    """
+    Predicate indicating whether Gemini requests are currently blocked by a rate-limit cooldown.
+
+    Returns:
+        bool: True if inside active 429 cooldown window, False otherwise.
+    """
+    return time.time() < _gemini_rate_limited_until
+
