@@ -379,3 +379,39 @@ class AdaptiveRouter:
 
 
 adaptive_router = AdaptiveRouter()
+
+
+def is_college_specific_intent(query: str) -> bool:
+    """
+    Checks whether a user query is classified into an institutional college search or fact intent.
+
+    Args:
+        query: Raw user utterance string.
+
+    Returns:
+        bool: True if intent targets college facts or document search, False otherwise.
+    """
+    if not query or not isinstance(query, str):
+        return False
+    intent = classify_query_intent(query)
+    return intent in (QueryIntent.DIRECT_COLLEGE_FACT, QueryIntent.COLLEGE_SEARCH)
+
+
+def format_routing_metadata(provider: str, intent: str, is_offline: bool) -> Dict[str, Any]:
+    """
+    Constructs a uniform diagnostic dictionary summarizing adaptive routing decisions.
+
+    Args:
+        provider: Selected inference provider identifier.
+        intent: Classified QueryIntent label.
+        is_offline: Whether response was resolved offline.
+
+    Returns:
+        Dict[str, Any]: Routing telemetry dictionary.
+    """
+    return {
+        "provider": provider,
+        "intent": intent,
+        "is_offline": bool(is_offline)
+    }
+
