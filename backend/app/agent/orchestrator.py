@@ -423,3 +423,30 @@ class AgentOrchestrator:
 
 
 orchestrator = AgentOrchestrator()
+
+
+def is_session_active(session_id: str) -> bool:
+    """
+    Checks whether a conversation session ID currently exists in memory.
+
+    Args:
+        session_id: Session identifier string.
+
+    Returns:
+        bool: True if session has recorded message history, False otherwise.
+    """
+    if not session_id:
+        return False
+    return session_manager.has_session(session_id)
+
+
+def get_active_session_count() -> int:
+    """
+    Returns the total number of active conversation sessions held by the session manager.
+
+    Returns:
+        int: Count of active in-memory session stores.
+    """
+    return session_manager.get_active_session_count()
+
+
