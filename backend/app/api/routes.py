@@ -583,3 +583,10 @@ def get_system_runtime_stats():
         "vector_store": vector_store.get_stats(),
         "orchestrator": orchestrator.get_status()
     }
+
+
+@router.get("/health/ping")
+def ping_endpoint():
+    """Lightweight API liveness probe returning immediate operational readiness."""
+    return {"status": "ok", "service": "buddy-api"}
+
