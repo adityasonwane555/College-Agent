@@ -826,5 +826,15 @@ class DatabaseRepository:
                     stats[tbl] = 0
         return stats
 
+    def get_total_knowledge_records(self) -> int:
+        """
+        Calculates total aggregate row count across all institutional knowledge tables.
+
+        Returns:
+            int: Combined number of stored relational and chunk records.
+        """
+        stats = self.get_database_stats()
+        return sum(stats.values())
+
 
 repo = DatabaseRepository()
