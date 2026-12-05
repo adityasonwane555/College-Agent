@@ -191,3 +191,18 @@ async def websocket_status_endpoint(websocket: WebSocket):
                 pass
     except WebSocketDisconnect:
         ws_manager.disconnect(websocket)
+
+
+def get_application_metadata() -> dict:
+    """
+    Returns static FastAPI server metadata and live WebSocket subscriber telemetry.
+
+    Returns:
+        dict: Service title, version string, and active WebSocket count.
+    """
+    return {
+        "title": app.title,
+        "version": app.version,
+        "websocket_subscribers": ws_manager.get_active_client_count()
+    }
+
