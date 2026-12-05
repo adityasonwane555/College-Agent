@@ -165,3 +165,29 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+
+def is_local_only_mode() -> bool:
+    """
+    Determines whether the system is configured strictly for local inference
+    without enabled cloud API credentials.
+
+    Returns:
+        bool: True if neither Gemini nor Groq cloud provider is ready.
+    """
+    return not settings.is_cloud_available()
+
+
+def get_stt_config_summary() -> dict:
+    """
+    Returns sanitized speech-to-text configuration parameters for diagnostics.
+
+    Returns:
+        dict: Active Whisper model, execution device, and language code.
+    """
+    return {
+        "model": settings.STT_MODEL,
+        "device": settings.STT_DEVICE,
+        "language": settings.STT_LANGUAGE
+    }
+
