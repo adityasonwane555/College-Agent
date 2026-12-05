@@ -353,3 +353,20 @@ def get_retrieval_stats(results: List[Dict[str, Any]]) -> Dict[str, Any]:
         "avg_fusion_score": round(total_score / len(results), 4)
     }
 
+
+def has_sufficient_confidence(results: List[Dict[str, Any]], min_score: float = 0.01) -> bool:
+    """
+    Checks whether at least one candidate passage in a retrieval batch satisfies a score threshold.
+
+    Args:
+        results: Ranked retrieval result dictionaries containing 'fusion_score'.
+        min_score: Minimum acceptable fusion score (default: 0.01).
+
+    Returns:
+        bool: True if at least one candidate reaches or exceeds min_score, False otherwise.
+    """
+    if not results:
+        return False
+    return any(r.get("fusion_score", 0.0) >= min_score for r in results)
+
+
