@@ -110,3 +110,22 @@ def sanitize_url_for_display(url: str) -> str:
         return f"{p.scheme}://{p.netloc}{p.path}"
     except Exception:
         return url
+
+
+def extract_url_scheme(url: str) -> str:
+    """
+    Extracts the normalized lowercase URI scheme (e.g., 'http', 'https') from a URL.
+
+    Args:
+        url: Raw URL string.
+
+    Returns:
+        str: Lowercase scheme string or empty string if missing/invalid.
+    """
+    if not url or not isinstance(url, str):
+        return ""
+    try:
+        return urlparse(url.strip()).scheme.lower()
+    except Exception:
+        return ""
+
