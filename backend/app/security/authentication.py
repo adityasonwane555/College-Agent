@@ -99,3 +99,29 @@ def get_active_token_count() -> int:
         int: Active token count.
     """
     return len(ACTIVE_ADMIN_TOKENS)
+
+
+def is_token_active(token: str) -> bool:
+    """
+    Checks whether a bearer token is currently registered in active admin sessions.
+
+    Args:
+        token: Bearer token string.
+
+    Returns:
+        bool: True if token is valid and active, False otherwise.
+    """
+    return bool(token and token in ACTIVE_ADMIN_TOKENS)
+
+
+def clear_all_admin_tokens() -> int:
+    """
+    Revokes all active administrator bearer tokens and returns the cleared count.
+
+    Returns:
+        int: Number of invalidated session tokens.
+    """
+    count = len(ACTIVE_ADMIN_TOKENS)
+    ACTIVE_ADMIN_TOKENS.clear()
+    return count
+
