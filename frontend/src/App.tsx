@@ -45,6 +45,18 @@ const SUGGESTIONS = [
 ];
 
 /**
+ * Returns the number of quick suggestion chips displayed in the kiosk UI.
+ */
+export const getSuggestionCount = (): number => SUGGESTIONS.length;
+
+/**
+ * Indicates whether the robot interface is currently busy processing audio or AI inference.
+ */
+export const isKioskStateBusy = (state: RobotState): boolean => {
+  return state === 'listening' || state === 'thinking' || state === 'speaking';
+};
+
+/**
  * Root Application Component for Buddy AI Reception Kiosk.
  * Manages conversation history, voice interaction loops, modal states, and hardware telemetry.
  */
