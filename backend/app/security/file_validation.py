@@ -194,3 +194,21 @@ def get_clean_basename(filename: str) -> str:
     """
     return sanitize_filename(filename)
 
+
+def is_safe_filename(filename: str) -> bool:
+    """
+    Checks whether an uploaded filename contains no path traversal markers or null bytes.
+
+    Args:
+        filename: Candidate filename string.
+
+    Returns:
+        bool: True if filename is safe and well-formed, False otherwise.
+    """
+    if not filename or not isinstance(filename, str):
+        return False
+    if ".." in filename or "/" in filename or "\\" in filename or "\x00" in filename:
+        return False
+    return bool(filename.strip())
+
+
