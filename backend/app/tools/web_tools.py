@@ -209,3 +209,20 @@ def extract_domain(url: str) -> str:
         return urlparse(url).netloc or url
     except Exception:
         return url
+
+
+def is_external_http_url(url: str) -> bool:
+    """
+    Checks whether a string begins with a standard HTTP or HTTPS protocol prefix.
+
+    Args:
+        url: Candidate URL string.
+
+    Returns:
+        bool: True if URL uses http:// or https:// scheme, False otherwise.
+    """
+    if not url or not isinstance(url, str):
+        return False
+    lower = url.strip().lower()
+    return lower.startswith("http://") or lower.startswith("https://")
+
