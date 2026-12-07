@@ -237,3 +237,17 @@ def get_contact_directory() -> str:
         "- Student Administrative Section: Room 102 (Admissions & Bonafide)\n"
         "- Central Library Circulation: Ground Floor, Library Wing"
     )
+
+
+def is_college_tool(tool_name: str) -> bool:
+    """
+    Validates whether a tool name belongs to the registered college query tools.
+
+    Args:
+        tool_name: Registered tool function name.
+
+    Returns:
+        bool: True if tool_name is an institutional college tool, False otherwise.
+    """
+    return bool(tool_name and tool_name in get_all_tool_names())
+
