@@ -135,3 +135,19 @@ def get_audio_file_size(file_path: Path) -> int:
         int: Size in bytes, or 0 if missing.
     """
     return file_path.stat().st_size if file_path.exists() else 0
+
+
+def format_audio_duration(seconds: float) -> str:
+    """
+    Formats an audio clip duration in seconds into a human-friendly MM:SS string.
+
+    Args:
+        seconds: Duration in seconds.
+
+    Returns:
+        str: Formatted duration string (e.g., '01:25').
+    """
+    total = max(0, int(round(seconds)))
+    mins, secs = divmod(total, 60)
+    return f"{mins:02d}:{secs:02d}"
+
