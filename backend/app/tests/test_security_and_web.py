@@ -53,3 +53,22 @@ def test_admin_authentication():
     with pytest.raises(HTTPException) as exc_fake:
         verify_admin_token("Bearer bad-fake-token-xyz")
     assert exc_fake.value.status_code == 403
+
+
+def test_security_validation_helpers():
+    from app.security.authentication import is_token_active, revoke_admin_token
+    from app.security.file_validation import is_safe_filename, get_clean_basename
+    from app.security.url_validation import extract_url_scheme, is_https_url
+
+    token = authenticate_admin(settings.ADMIN_USERNAME, settings.ADMIN_PASSWORD)
+    assert is_token_active(token) is True
+    assert revoke_admin_token(token) is True
+    assert is_token_active(token) is False
+
+    assert is_safe_filename("campus_guide.pdf") is True
+    assert is_safe_filename("../secret.env") is False
+    assert get_clean_basename("dir/test.txt") == "test.txt"
+
+    assert extract_url_scheme("HTTPS://apcoer.edu.in/about") == "https"
+    assert is_https_url("https://apcoer.edu.in") is True
+
