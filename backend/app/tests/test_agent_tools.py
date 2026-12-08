@@ -68,3 +68,21 @@ async def test_orchestrator_run_with_tools():
     assert res["response"] is not None
     assert "Computer" in res["response"] or "Rama" in res["response"]
     assert res["tool_iterations"] <= 5
+
+
+def test_tool_registry_introspection_helpers():
+    from backend.app.agent.tool_registry import (
+        is_tool_registered,
+        is_coroutine_tool,
+        get_tool_parameter_names,
+    )
+    from backend.app.tools.college_tools import is_college_tool
+
+    assert is_tool_registered("search_faq") is True
+    assert is_tool_registered("non_existent_tool_xyz") is False
+    assert is_coroutine_tool("search_internet") is True
+    assert is_coroutine_tool("get_room") is False
+    assert "query" in get_tool_parameter_names("search_faq")
+    assert is_college_tool("get_department") is True
+    assert is_college_tool("search_internet") is False
+
