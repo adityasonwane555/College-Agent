@@ -84,3 +84,12 @@ def test_admin_endpoint_protection():
     )
     assert auth_resp.status_code == 200
     assert auth_resp.json()["status"] == "created"
+
+
+def test_health_ping_endpoint():
+    resp = client.get("/api/health/ping")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["status"] == "ok"
+    assert data["service"] == "buddy-api"
+
