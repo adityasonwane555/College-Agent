@@ -43,3 +43,21 @@ def test_hybrid_search_fusion():
     assert citations[0].source is not None
     assert citations[0].snippet is not None
 
+
+def test_retrieval_metrics_and_confidence():
+    from backend.app.documents.hybrid_retrieval import has_sufficient_confidence
+    from backend.app.documents.retrieval import is_search_query_relevant, calculate_retrieval_metrics
+
+    assert has_sufficient_confidence([{"fusion_score": 0.45}], min_score=0.1) is True
+    assert has_sufficient_confidence([], min_score=0.1) is False
+    assert is_search_query_relevant("Robotics Innovation Day") is True
+    assert is_search_query_relevant("a an the") is False
+
+    metrics = calculate_retrieval_metrics([
+        {"source": "guide.pdf", "relevance_score": 0.9},
+        {"source": "faq.txt", "relevance_score": 0.5},
+    ])
+    assert metrics["result_count"] == 2
+    assert metrics["max_score"] == 0.9
+
+
