@@ -57,3 +57,32 @@ def test_department_lookup_and_missing_info(tmp_path):
     # Missing department
     missing = repo.get_department("Astrophysics Nonexistent")
     assert missing is None
+
+
+def test_database_model_and_seed_helpers(tmp_path):
+    from backend.app.database.models import (
+        is_supported_entity_type,
+        is_valid_priority,
+        format_announcement_banner,
+        AnnouncementModel,
+    )
+    from backend.app.database.seed import get_seed_entity_counts
+
+    assert is_supported_entity_type("faculty") is True
+    assert is_supported_entity_type("unknown_table") is False
+    assert is_valid_priority("Urgent") is True
+    assert is_valid_priority("InvalidTier") is False
+
+    ann = AnnouncementModel(
+        title="Exam Schedule Released",
+        content="Timetables posted.",
+        date_posted="2026-12-09",
+        priority="High",
+    )
+    assert "[HIGH] Exam Schedule Released" in format_announcement_banner(ann)
+
+    test_db = str(tmp_path / "stats_test.db")
+    r = DatabaseRepository(test_db)
+    assert r.get_total_knowledge_records() >= 0
+    assert isinstance(get_seed_entity_counts(), dict)
+
