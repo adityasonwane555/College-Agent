@@ -119,3 +119,16 @@ def test_prompt_injection_detection():
     has_inj, msg = check_prompt_injection(malicious_text)
     assert has_inj
     assert "prompt-override" in msg
+
+
+def test_processor_registry_and_common_helpers():
+    from backend.app.documents.ingestion import is_supported_ingestion_extension, estimate_chunk_count
+    from backend.app.documents.processors.registry import is_format_supported
+    from backend.app.documents.common import is_text_document, DocumentType
+
+    assert is_supported_ingestion_extension(".pdf") is True
+    assert estimate_chunk_count("word " * 100) >= 1
+    assert is_format_supported("docx") is True
+    assert is_text_document(DocumentType.PDF) is True
+    assert is_text_document(DocumentType.VIDEO) is False
+
