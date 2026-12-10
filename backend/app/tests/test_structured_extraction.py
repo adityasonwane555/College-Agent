@@ -89,3 +89,22 @@ def test_document_classification():
     categories_fac = classify_document(doc_faculty)
     assert "Faculty Record" in categories_fac
 
+
+def test_extraction_contact_and_summary_helpers():
+    from backend.app.documents.extraction import extract_contact_info, format_event_summary, EventSchema
+
+    contacts = extract_contact_info("Email admissions@apcoer.edu or call 9876543210.")
+    assert "admissions@apcoer.edu" in contacts["emails"]
+    assert "9876543210" in contacts["phones"]
+
+    ev = EventSchema(
+        title="SPARKTECH Symposium",
+        date="2026-12-20",
+        venue="Main Auditorium",
+        organizer="APCOER",
+    )
+    summary = format_event_summary(ev)
+    assert "SPARKTECH Symposium" in summary
+    assert "Main Auditorium" in summary
+
+
