@@ -70,3 +70,16 @@ def test_api_hardware_led_routes():
     resp_ping = client.post("/api/hardware/led-ping")
     assert resp_ping.status_code == 200
     assert "ok" in resp_ping.json()
+
+
+def test_rgb_and_esp32_helper_utilities():
+    from backend.app.hardware.rgb_controller import is_valid_rgb_state, format_rgb_hex
+    from backend.app.hardware.esp32_client import is_valid_ipv4_address, format_audio_stream_endpoint
+
+    assert is_valid_rgb_state("LISTENING") is True
+    assert is_valid_rgb_state("INVALID_STATE") is False
+    assert format_rgb_hex(0, 240, 255) == "#00f0ff"
+    assert is_valid_ipv4_address("192.168.1.50") is True
+    assert is_valid_ipv4_address("300.1.1.1") is False
+    assert format_audio_stream_endpoint("http://192.168.1.50/") == "http://192.168.1.50/audio/stream"
+
