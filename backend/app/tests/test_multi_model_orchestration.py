@@ -59,3 +59,18 @@ def test_circuit_breaker():
     provider_manager.trip_breaker("gemini", cooldown_seconds=10.0)
     assert provider_manager.is_breaker_open("gemini") is True
 
+
+def test_provider_and_model_helpers():
+    from backend.app.services.unified_provider import is_registered_provider
+    from backend.app.services.ollama_service import is_qwen_model
+    from backend.app.config import is_local_only_mode, get_stt_config_summary
+
+    assert is_registered_provider("gemini") is True
+    assert is_registered_provider("groq") is True
+    assert is_registered_provider("unknown_ai") is False
+    assert is_qwen_model("qwen2.5:3b") is True
+    assert is_qwen_model("mistral") is False
+    assert isinstance(is_local_only_mode(), bool)
+    assert "model" in get_stt_config_summary()
+
+
