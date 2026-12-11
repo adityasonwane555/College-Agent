@@ -91,3 +91,22 @@ def test_index_rebuild_and_recovery():
     res = test_vs.rebuild_all_indexes()
     assert res["status"] in ["success", "partial_success"]
     assert res["fts_indexed_chunks"] >= 0
+
+
+def test_lifecycle_and_vector_helpers():
+    from backend.app.documents.lifecycle import is_supported_mime_type, format_ingestion_report
+    from backend.app.documents.vector_store import cosine_similarity, is_normalized_vector
+
+    assert is_supported_mime_type("application/pdf") is True
+    assert is_supported_mime_type("application/x-malware") is False
+    report = format_ingestion_report({
+        "status": "approved",
+        "filename": "rules.pdf",
+        "version": 2,
+        "chunk_count": 10,
+        "lifecycle_status": "approved",
+    })
+    assert "[APPROVED]" in report and "v2" in report
+    assert abs(cosine_similarity([1.0, 0.0], [1.0, 0.0]) - 1.0) < 1e-4
+    assert is_normalized_vector([1.0, 0.0]) is True
+
