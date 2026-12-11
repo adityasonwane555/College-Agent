@@ -273,3 +273,17 @@ async def test_section_21_queries_and_offline(synthetic_env):
         authoritative_event = repo.get_event_by_title("APCOER Robotics Innovation Day 2026")
         assert authoritative_event is not None
         assert authoritative_event["date"] == "18 December 2026"
+
+
+def test_e2e_runtime_metadata_and_voice_helpers():
+    from backend.app.main import get_application_metadata
+    from backend.app.voice.audio_utils import format_audio_duration
+    from backend.app.voice.synthesis import is_valid_tts_engine
+    from backend.app.voice.transcription import get_supported_stt_languages
+
+    app_meta = get_application_metadata()
+    assert "title" in app_meta and "version" in app_meta
+    assert format_audio_duration(75) == "01:15"
+    assert is_valid_tts_engine("edge") is True
+    assert "mr" in get_supported_stt_languages()
+
