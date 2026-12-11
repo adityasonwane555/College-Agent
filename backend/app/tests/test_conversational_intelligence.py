@@ -224,3 +224,18 @@ async def test_k_offline_operation():
     assert "offline mode" in res_news["response"].lower()
     assert "cannot verify current" in res_news["response"].lower() or "unable" in res_news["response"].lower()
 
+
+def test_fast_path_and_grounding_helpers():
+    from backend.app.agent.fast_path import is_fast_path_query
+    from backend.app.agent.router import is_college_specific_intent, format_routing_metadata
+    from backend.app.agent.grounding import normalize_date_string, compute_grounding_confidence
+
+    assert is_fast_path_query("Who is the Principal of APCOER?") is True
+    assert is_college_specific_intent("Tell me about computer department") is True
+    meta = format_routing_metadata("ollama", "college_search", True)
+    assert meta["provider"] == "ollama" and meta["is_offline"] is True
+    assert normalize_date_string("21st November 2026") == "21 november 2026"
+    assert compute_grounding_confidence([]) == 1.0
+    assert compute_grounding_confidence(["fixed date"]) == 0.75
+
+
