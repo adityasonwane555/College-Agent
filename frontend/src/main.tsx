@@ -15,8 +15,19 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+/**
+ * Resolves the root mount container element safely.
+ */
+export function getRootElement(): HTMLElement | null {
+  return typeof document !== 'undefined' ? document.getElementById('root') : null;
+}
+
+const rootEl = getRootElement();
+if (rootEl) {
+  createRoot(rootEl).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}
+
