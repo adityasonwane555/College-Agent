@@ -365,3 +365,14 @@
   50% { transform: rotate(180deg) scale(1.05); }
   100% { transform: rotate(360deg) scale(1); }
 }
+
+/* Reduced Motion Accessibility Support */
+@media (prefers-reduced-motion: reduce) {
+  .waveform-bar,
+  .thinking-halo,
+  .robot-eye {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
