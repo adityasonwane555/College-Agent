@@ -257,3 +257,35 @@ def format_citation_reference(citation: CitationModel) -> str:
         cleaned_snippet = cleaned_snippet[:77] + "..."
     return f"{badge} {cleaned_snippet}" if cleaned_snippet else badge
 
+
+VALID_ANNOUNCEMENT_PRIORITIES: List[str] = ["Normal", "High", "Urgent"]
+
+
+def is_valid_priority(priority: str) -> bool:
+    """
+    Checks whether an announcement priority level matches recognized tiers.
+
+    Args:
+        priority: Priority classification string.
+
+    Returns:
+        bool: True if priority is 'Normal', 'High', or 'Urgent' (case-insensitive).
+    """
+    if not priority or not isinstance(priority, str):
+        return False
+    return priority.strip().capitalize() in VALID_ANNOUNCEMENT_PRIORITIES
+
+
+def format_announcement_banner(announcement: AnnouncementModel) -> str:
+    """
+    Formats an AnnouncementModel into a standardized single-line broadcast banner.
+
+    Args:
+        announcement: AnnouncementModel instance.
+
+    Returns:
+        str: Priority-tagged announcement header with posting date.
+    """
+    return f"[{announcement.priority.upper()}] {announcement.title} ({announcement.date_posted})"
+
+
