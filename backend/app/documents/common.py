@@ -138,3 +138,42 @@ def get_active_ingestion_statuses() -> List[IngestionStatus]:
     """
     return [s for s in IngestionStatus if s not in TERMINAL_INGESTION_STATUSES]
 
+
+def is_text_document(doc_type: DocumentType) -> bool:
+    """
+    Checks whether a DocumentType represents an authored text-based format.
+
+    Args:
+        doc_type: Canonical DocumentType enum value.
+
+    Returns:
+        bool: True for PDF, DOCX, TXT, MARKDOWN, HTML, XML, or CODE.
+    """
+    return doc_type in {
+        DocumentType.PDF,
+        DocumentType.DOCX,
+        DocumentType.TXT,
+        DocumentType.MARKDOWN,
+        DocumentType.HTML,
+        DocumentType.XML,
+        DocumentType.CODE,
+    }
+
+
+def format_chunk_preview(chunk: ExtractedChunk, max_length: int = 100) -> str:
+    """
+    Produces a clean single-line text preview of an ExtractedChunk for logging and UI drawers.
+
+    Args:
+        chunk: ExtractedChunk instance.
+        max_length: Maximum preview character length (default: 100).
+
+    Returns:
+        str: Section-tagged truncated chunk preview.
+    """
+    clean = " ".join(chunk.content.strip().split())
+    if len(clean) > max_length:
+        clean = clean[: max(3, max_length - 3)] + "..."
+    return f"[p.{chunk.page_number} | {chunk.section_title}] {clean}"
+
+
