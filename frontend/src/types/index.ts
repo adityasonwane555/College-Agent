@@ -186,3 +186,20 @@ export function isCitation(obj: unknown): obj is Citation {
   return typeof candidate.source === 'string' && typeof candidate.snippet === 'string';
 }
 
+/**
+ * Checks whether a HealthStatus report indicates operational readiness.
+ */
+export function isHealthStatusHealthy(health: HealthStatus | null | undefined): boolean {
+  if (!health) return false;
+  return health.status === 'ok' || health.status === 'healthy';
+}
+
+/**
+ * Formats an AudioTelemetry object into a concise technical descriptor string.
+ */
+export function formatAudioTelemetrySummary(telemetry: AudioTelemetry): string {
+  const chLabel = telemetry.channels === 1 ? 'Mono' : `${telemetry.channels}ch`;
+  return `${telemetry.format.toUpperCase()} @ ${telemetry.sample_rate}Hz (${chLabel}, ${telemetry.duration_ms}ms)`;
+}
+
+
