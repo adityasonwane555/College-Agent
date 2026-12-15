@@ -83,3 +83,10 @@ def test_rgb_and_esp32_helper_utilities():
     assert is_valid_ipv4_address("300.1.1.1") is False
     assert format_audio_stream_endpoint("http://192.168.1.50/") == "http://192.168.1.50/audio/stream"
 
+
+
+def test_is_valid_rgb_state_normalization():
+    from app.hardware.rgb_controller import is_valid_rgb_state
+    assert is_valid_rgb_state("idle") is True
+    assert is_valid_rgb_state("thinking") is True
+    assert is_valid_rgb_state("") is False
