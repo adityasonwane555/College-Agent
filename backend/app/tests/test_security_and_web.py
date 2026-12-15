@@ -72,3 +72,8 @@ def test_security_validation_helpers():
     assert extract_url_scheme("HTTPS://apcoer.edu.in/about") == "https"
     assert is_https_url("https://apcoer.edu.in") is True
 
+
+
+def test_is_safe_filename_valid_sample_10():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("apcoer_doc_10.pdf") is True
