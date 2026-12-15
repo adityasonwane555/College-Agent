@@ -86,3 +86,10 @@ def test_tool_registry_introspection_helpers():
     assert is_college_tool("get_department") is True
     assert is_college_tool("search_internet") is False
 
+
+
+def test_validate_tool_arguments_missing_required():
+    from app.agent.tool_registry import validate_tool_arguments
+    ok, err = validate_tool_arguments("search_faq", {})
+    assert ok is False
+    assert "query" in err
