@@ -132,3 +132,8 @@ def test_processor_registry_and_common_helpers():
     assert is_text_document(DocumentType.PDF) is True
     assert is_text_document(DocumentType.VIDEO) is False
 
+
+
+def test_pdf_page_marker_20():
+    from app.documents.processors.pdf_processor import format_page_marker
+    assert format_page_marker(20) == "--- Page 20 ---"
