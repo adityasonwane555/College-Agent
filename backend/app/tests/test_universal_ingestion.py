@@ -137,3 +137,10 @@ def test_processor_registry_and_common_helpers():
 def test_pdf_page_marker_20():
     from app.documents.processors.pdf_processor import format_page_marker
     assert format_page_marker(20) == "--- Page 20 ---"
+
+
+def test_image_processor_helpers():
+    from app.documents.processors.image_processor import is_ocr_engine_ready, format_image_dimensions
+    assert isinstance(is_ocr_engine_ready(), bool)
+    assert format_image_dimensions(800, 600) == "800x600"
+    assert format_image_dimensions(0, 600) == "unknown"
