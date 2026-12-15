@@ -108,3 +108,15 @@ def test_extraction_contact_and_summary_helpers():
     assert "Main Auditorium" in summary
 
 
+
+
+def test_classify_document_general_fallback():
+    doc = ExtractedDocument(
+        filename="notes.txt",
+        file_hash="abc",
+        detected_file_type=DocumentType.TXT,
+        title="Misc",
+        extracted_text="Weather today is pleasant and sunny.",
+    )
+    cats = classify_document(doc)
+    assert cats == ["General Reference"]
