@@ -61,3 +61,10 @@ def test_retrieval_metrics_and_confidence():
     assert metrics["max_score"] == 0.9
 
 
+
+
+def test_calculate_retrieval_metrics_empty():
+    from app.documents.retrieval import calculate_retrieval_metrics
+    m = calculate_retrieval_metrics([])
+    assert m["result_count"] == 0
+    assert m["distinct_sources"] == []
