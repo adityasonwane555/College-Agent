@@ -93,3 +93,11 @@ def test_health_ping_endpoint():
     assert data["status"] == "ok"
     assert data["service"] == "buddy-api"
 
+
+
+def test_health_endpoint_structure():
+    resp = client.get("/api/health")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert "status" in data
+    assert "database" in data
