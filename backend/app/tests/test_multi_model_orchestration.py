@@ -74,3 +74,10 @@ def test_provider_and_model_helpers():
     assert "model" in get_stt_config_summary()
 
 
+
+
+def test_get_gemini_status_keys():
+    from app.services.gemini_service import get_gemini_status
+    st = get_gemini_status()
+    assert isinstance(st, dict)
+    assert "available" in st or "enabled" in st or "model" in st
