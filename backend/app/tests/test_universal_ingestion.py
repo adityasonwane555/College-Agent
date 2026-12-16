@@ -144,3 +144,13 @@ def test_image_processor_helpers():
     assert isinstance(is_ocr_engine_ready(), bool)
     assert format_image_dimensions(800, 600) == "800x600"
     assert format_image_dimensions(0, 600) == "unknown"
+
+
+def test_audio_processor_helpers():
+    from app.documents.processors.audio_processor import (
+        is_supported_audio_extension,
+        format_audio_transcript_summary,
+    )
+    assert is_supported_audio_extension("wav") is True
+    assert is_supported_audio_extension("png") is False
+    assert "Hello world" in format_audio_transcript_summary("note.wav", "Hello world")
