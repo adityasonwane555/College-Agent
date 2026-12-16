@@ -93,3 +93,10 @@ def test_validate_tool_arguments_missing_required():
     ok, err = validate_tool_arguments("search_faq", {})
     assert ok is False
     assert "query" in err
+
+
+def test_validate_tool_arguments_valid():
+    from app.agent.tool_registry import validate_tool_arguments
+    ok, err = validate_tool_arguments("search_faq", {"query": "hostel"})
+    assert ok is True
+    assert err is None
