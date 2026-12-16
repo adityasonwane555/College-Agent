@@ -287,3 +287,9 @@ def test_e2e_runtime_metadata_and_voice_helpers():
     assert is_valid_tts_engine("edge") is True
     assert "mr" in get_supported_stt_languages()
 
+
+
+def test_audio_duration_clip_165s():
+    from app.voice.audio_utils import format_audio_duration
+    mins, secs = divmod(165, 60)
+    assert format_audio_duration(165) == f"{mins:02d}:{secs:02d}"
