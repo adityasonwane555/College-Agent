@@ -68,3 +68,11 @@ def test_calculate_retrieval_metrics_empty():
     m = calculate_retrieval_metrics([])
     assert m["result_count"] == 0
     assert m["distinct_sources"] == []
+
+
+def test_vectorizer_embed_batch():
+    from app.documents.vector_store import LocalMultilingualVectorizer
+    v = LocalMultilingualVectorizer()
+    batch = v.embed_batch(["hello", "world"])
+    assert len(batch) == 2
+    assert len(batch[0]) == 128
