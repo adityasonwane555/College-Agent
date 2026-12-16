@@ -77,3 +77,8 @@ def test_security_validation_helpers():
 def test_is_safe_filename_valid_sample_10():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_10.pdf") is True
+
+
+def test_is_safe_filename_valid_sample_3():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("apcoer_doc_3.pdf") is True
