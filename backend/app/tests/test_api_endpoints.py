@@ -101,3 +101,9 @@ def test_health_endpoint_structure():
     data = resp.json()
     assert "status" in data
     assert "database" in data
+
+
+def test_get_announcements_endpoint():
+    resp = client.get("/api/announcements")
+    assert resp.status_code == 200
+    assert isinstance(resp.json(), list)
