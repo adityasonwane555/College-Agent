@@ -154,3 +154,9 @@ def test_audio_processor_helpers():
     assert is_supported_audio_extension("wav") is True
     assert is_supported_audio_extension("png") is False
     assert "Hello world" in format_audio_transcript_summary("note.wav", "Hello world")
+
+
+def test_registry_count_and_types():
+    assert processor_registry.get_processor_count() >= 12
+    types = processor_registry.get_supported_document_types()
+    assert "pdf" in types and "audio" in types
