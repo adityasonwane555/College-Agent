@@ -89,3 +89,11 @@ def test_redact_secrets_masks_api_key():
     redacted, warnings = redact_secrets("key=sk-1234567890abcdefghijklmnop")
     assert "sk-1234567890abcdefghijklmnop" not in redacted
     assert len(warnings) >= 1
+
+
+def test_is_safe_filename_blocks_traversal_variants():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("a\\b.txt") is False
+    assert is_safe_filename("bad\x00.pdf") is False
+    assert is_safe_filename("   ") is False
+    assert is_safe_filename("report_2026.pdf") is True
