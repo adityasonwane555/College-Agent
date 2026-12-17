@@ -76,3 +76,16 @@ def test_vectorizer_embed_batch():
     batch = v.embed_batch(["hello", "world"])
     assert len(batch) == 2
     assert len(batch[0]) == 128
+
+
+def test_get_retrieval_stats_populated():
+    from app.documents.hybrid_retrieval import get_retrieval_stats
+    items = [
+        {"retrieval_method": "fts", "fusion_score": 0.4},
+        {"retrieval_method": "vector", "fusion_score": 0.6},
+        {"retrieval_method": "fts", "fusion_score": 0.8},
+    ]
+    stats = get_retrieval_stats(items)
+    assert stats["total"] == 3
+    assert stats["methods"]["fts"] == 2
+    assert stats["methods"]["vector"] == 1
