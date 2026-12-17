@@ -95,3 +95,8 @@ def test_is_valid_rgb_state_normalization():
 def test_ipv4_validator_host_101():
     from app.hardware.esp32_client import is_valid_ipv4_address
     assert is_valid_ipv4_address("192.168.1.101") is True
+
+
+def test_ipv4_validator_host_105():
+    from app.hardware.esp32_client import is_valid_ipv4_address
+    assert is_valid_ipv4_address("192.168.1.105") is True
