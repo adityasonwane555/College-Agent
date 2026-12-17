@@ -299,3 +299,9 @@ def test_audio_duration_clip_60s():
     from app.voice.audio_utils import format_audio_duration
     mins, secs = divmod(60, 60)
     assert format_audio_duration(60) == f"{mins:02d}:{secs:02d}"
+
+
+def test_audio_duration_clip_210s():
+    from app.voice.audio_utils import format_audio_duration
+    mins, secs = divmod(210, 60)
+    assert format_audio_duration(210) == f"{mins:02d}:{secs:02d}"
