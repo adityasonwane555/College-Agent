@@ -82,3 +82,10 @@ def test_is_safe_filename_valid_sample_10():
 def test_is_safe_filename_valid_sample_3():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_3.pdf") is True
+
+
+def test_redact_secrets_masks_api_key():
+    from app.security.file_validation import redact_secrets
+    redacted, warnings = redact_secrets("key=sk-1234567890abcdefghijklmnop")
+    assert "sk-1234567890abcdefghijklmnop" not in redacted
+    assert len(warnings) >= 1
