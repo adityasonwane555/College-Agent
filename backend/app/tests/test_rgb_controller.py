@@ -115,3 +115,8 @@ def test_esp32_create_wav_header():
     assert wav_bytes[:4] == b"RIFF"
     assert wav_bytes[8:12] == b"WAVE"
     assert len(wav_bytes) == 44 + 32
+
+
+def test_ipv4_validator_host_103():
+    from app.hardware.esp32_client import is_valid_ipv4_address
+    assert is_valid_ipv4_address("192.168.1.103") is True
