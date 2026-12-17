@@ -110,3 +110,11 @@ def test_lifecycle_and_vector_helpers():
     assert abs(cosine_similarity([1.0, 0.0], [1.0, 0.0]) - 1.0) < 1e-4
     assert is_normalized_vector([1.0, 0.0]) is True
 
+
+
+def test_is_text_document_formats():
+    from app.documents.common import DocumentType, is_text_document
+    assert is_text_document(DocumentType.MARKDOWN) is True
+    assert is_text_document(DocumentType.CODE) is True
+    assert is_text_document(DocumentType.HTML) is True
+    assert is_text_document(DocumentType.AUDIO) is False
