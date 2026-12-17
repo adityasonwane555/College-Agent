@@ -107,3 +107,11 @@ def test_hardware_package_exports():
     assert hasattr(hw, "RGBController")
     assert hasattr(hw, "ESP32Client")
     assert hasattr(hw, "get_valid_led_states")
+
+
+def test_esp32_create_wav_header():
+    from app.hardware.esp32_client import ESP32Client
+    wav_bytes = ESP32Client._create_wav(b"\x00\x00" * 16)
+    assert wav_bytes[:4] == b"RIFF"
+    assert wav_bytes[8:12] == b"WAVE"
+    assert len(wav_bytes) == 44 + 32
