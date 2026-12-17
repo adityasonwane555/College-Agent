@@ -86,3 +86,11 @@ def test_database_model_and_seed_helpers(tmp_path):
     assert r.get_total_knowledge_records() >= 0
     assert isinstance(get_seed_entity_counts(), dict)
 
+
+
+def test_format_citation_reference_truncation():
+    from app.database.models import CitationModel, format_citation_reference
+    long_text = "A" * 150
+    cit = CitationModel(source="Doc.pdf", snippet=long_text)
+    formatted = format_citation_reference(cit)
+    assert formatted.endswith("...")
