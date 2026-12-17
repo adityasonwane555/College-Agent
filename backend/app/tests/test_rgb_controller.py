@@ -100,3 +100,10 @@ def test_ipv4_validator_host_101():
 def test_ipv4_validator_host_105():
     from app.hardware.esp32_client import is_valid_ipv4_address
     assert is_valid_ipv4_address("192.168.1.105") is True
+
+
+def test_hardware_package_exports():
+    import app.hardware as hw
+    assert hasattr(hw, "RGBController")
+    assert hasattr(hw, "ESP32Client")
+    assert hasattr(hw, "get_valid_led_states")
