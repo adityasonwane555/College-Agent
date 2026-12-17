@@ -97,3 +97,9 @@ def test_is_safe_filename_blocks_traversal_variants():
     assert is_safe_filename("bad\x00.pdf") is False
     assert is_safe_filename("   ") is False
     assert is_safe_filename("report_2026.pdf") is True
+
+
+def test_get_clean_basename_strips_dirs():
+    from app.security.file_validation import get_clean_basename
+    assert get_clean_basename("folder/sub/file.pdf") == "file.pdf"
+    assert get_clean_basename("../../handbook.docx") == "handbook.docx"
