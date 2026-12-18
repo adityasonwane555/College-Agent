@@ -120,3 +120,10 @@ def test_esp32_create_wav_header():
 def test_ipv4_validator_host_103():
     from app.hardware.esp32_client import is_valid_ipv4_address
     assert is_valid_ipv4_address("192.168.1.103") is True
+
+
+def test_get_valid_led_states_non_empty():
+    from app.hardware.rgb_controller import get_valid_led_states
+    states = get_valid_led_states()
+    assert len(states) >= 6
+    assert "SPEAKING" in states
