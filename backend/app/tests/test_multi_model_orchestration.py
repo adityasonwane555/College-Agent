@@ -81,3 +81,18 @@ def test_get_gemini_status_keys():
     st = get_gemini_status()
     assert isinstance(st, dict)
     assert "available" in st or "enabled" in st or "model" in st
+
+
+def test_gemini_cooldown_helpers():
+    from app.services.gemini_service import (
+        set_rate_limit_cooldown,
+        reset_gemini_quota,
+        get_gemini_remaining_cooldown,
+        is_gemini_rate_limited,
+    )
+    set_rate_limit_cooldown(5.0)
+    assert is_gemini_rate_limited() is True
+    assert get_gemini_remaining_cooldown() > 0.0
+    reset_gemini_quota()
+    assert is_gemini_rate_limited() is False
+    assert get_gemini_remaining_cooldown() == 0.0
