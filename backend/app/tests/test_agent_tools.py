@@ -100,3 +100,9 @@ def test_validate_tool_arguments_valid():
     ok, err = validate_tool_arguments("search_faq", {"query": "hostel"})
     assert ok is True
     assert err is None
+
+
+def test_orchestrator_is_session_active_missing():
+    from app.agent.orchestrator import is_session_active
+    assert is_session_active("") is False
+    assert is_session_active("non_existent_session_999") is False
