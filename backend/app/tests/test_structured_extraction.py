@@ -120,3 +120,9 @@ def test_classify_document_general_fallback():
     )
     cats = classify_document(doc)
     assert cats == ["General Reference"]
+
+
+def test_extract_contact_info_empty():
+    from app.documents.extraction import extract_contact_info
+    res = extract_contact_info("")
+    assert res == {"emails": [], "phones": []}
