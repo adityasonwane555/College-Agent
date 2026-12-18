@@ -160,3 +160,11 @@ def test_registry_count_and_types():
     assert processor_registry.get_processor_count() >= 12
     types = processor_registry.get_supported_document_types()
     assert "pdf" in types and "audio" in types
+
+
+def test_video_processor_helpers():
+    from app.documents.processors.video_processor import is_supported_video_extension, format_video_size_mb
+    assert is_supported_video_extension(".webm") is True
+    assert is_supported_video_extension(".txt") is False
+    assert format_video_size_mb(0) == "0.00MB"
+    assert format_video_size_mb(-5) == "0.00MB"
