@@ -89,3 +89,10 @@ def test_get_retrieval_stats_populated():
     assert stats["total"] == 3
     assert stats["methods"]["fts"] == 2
     assert stats["methods"]["vector"] == 1
+
+
+def test_vectorizer_empty_text():
+    from app.documents.vector_store import LocalMultilingualVectorizer
+    vec = LocalMultilingualVectorizer().embed_text("   ")
+    assert len(vec) == 128
+    assert all(v == 0.0 for v in vec)
