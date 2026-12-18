@@ -318,3 +318,9 @@ def test_format_audio_duration_bounds():
     assert format_audio_duration(0) == "00:00"
     assert format_audio_duration(-12) == "00:00"
     assert format_audio_duration(125.4) == "02:05"
+
+
+def test_audio_duration_clip_90s():
+    from app.voice.audio_utils import format_audio_duration
+    mins, secs = divmod(90, 60)
+    assert format_audio_duration(90) == f"{mins:02d}:{secs:02d}"
