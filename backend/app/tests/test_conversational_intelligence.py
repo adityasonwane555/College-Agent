@@ -239,3 +239,10 @@ def test_fast_path_and_grounding_helpers():
     assert compute_grounding_confidence(["fixed date"]) == 0.75
 
 
+
+
+def test_extract_temporal_references_multiple():
+    from app.agent.grounding import extract_temporal_references
+    text = "Event starts 15th December 2026 and ends 18 December 2026."
+    dates = extract_temporal_references(text)
+    assert len(dates) == 2
