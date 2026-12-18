@@ -106,3 +106,11 @@ def test_orchestrator_is_session_active_missing():
     from app.agent.orchestrator import is_session_active
     assert is_session_active("") is False
     assert is_session_active("non_existent_session_999") is False
+
+
+def test_college_get_all_tool_names():
+    from app.tools.college_tools import get_all_tool_names
+    names = get_all_tool_names()
+    assert "search_faq" in names
+    assert "get_department" in names
+    assert "get_faculty" in names
