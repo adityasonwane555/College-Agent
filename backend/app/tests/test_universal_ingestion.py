@@ -175,3 +175,10 @@ def test_web_strip_html_tags():
     assert isinstance(is_beautifulsoup_installed(), bool)
     assert strip_html_tags("<div>Hello <script>x()</script><b>World</b></div>") == "Hello World"
     assert strip_html_tags("") == ""
+
+
+def test_presentation_slide_header():
+    from app.documents.processors.presentation_processor import format_slide_header, is_pptx_installed
+    assert isinstance(is_pptx_installed(), bool)
+    assert format_slide_header(1, "Title") == "=== Slide 1: Title ==="
+    assert format_slide_header(0, "") == "=== Slide 1: Slide 1 ==="
