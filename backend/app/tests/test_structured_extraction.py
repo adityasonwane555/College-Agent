@@ -137,3 +137,17 @@ def test_classify_document_admission():
         extracted_text="First year admission eligibility and CET code details.",
     )
     assert "Admission Notice" in classify_document(doc)
+
+
+def test_format_event_summary_with_deadline():
+    from app.documents.extraction import format_event_summary, EventSchema
+    ev = EventSchema(
+        title="Hackathon",
+        date="2026-12-22",
+        venue="Lab 1",
+        registration_required=True,
+        registration_deadline="2026-12-20",
+    )
+    summary = format_event_summary(ev)
+    assert "Registration Required" in summary
+    assert "2026-12-20" in summary
