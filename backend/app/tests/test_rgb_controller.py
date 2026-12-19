@@ -127,3 +127,8 @@ def test_get_valid_led_states_non_empty():
     states = get_valid_led_states()
     assert len(states) >= 6
     assert "SPEAKING" in states
+
+
+def test_ipv4_validator_host_108():
+    from app.hardware.esp32_client import is_valid_ipv4_address
+    assert is_valid_ipv4_address("192.168.1.108") is True
