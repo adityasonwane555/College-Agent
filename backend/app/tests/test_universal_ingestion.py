@@ -168,3 +168,10 @@ def test_video_processor_helpers():
     assert is_supported_video_extension(".txt") is False
     assert format_video_size_mb(0) == "0.00MB"
     assert format_video_size_mb(-5) == "0.00MB"
+
+
+def test_web_strip_html_tags():
+    from app.documents.processors.web_processor import strip_html_tags, is_beautifulsoup_installed
+    assert isinstance(is_beautifulsoup_installed(), bool)
+    assert strip_html_tags("<div>Hello <script>x()</script><b>World</b></div>") == "Hello World"
+    assert strip_html_tags("") == ""
