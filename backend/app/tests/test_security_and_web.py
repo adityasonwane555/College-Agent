@@ -103,3 +103,8 @@ def test_get_clean_basename_strips_dirs():
     from app.security.file_validation import get_clean_basename
     assert get_clean_basename("folder/sub/file.pdf") == "file.pdf"
     assert get_clean_basename("../../handbook.docx") == "handbook.docx"
+
+
+def test_is_safe_filename_valid_sample_8():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("apcoer_doc_8.pdf") is True
