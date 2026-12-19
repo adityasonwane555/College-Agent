@@ -96,3 +96,11 @@ def test_gemini_cooldown_helpers():
     reset_gemini_quota()
     assert is_gemini_rate_limited() is False
     assert get_gemini_remaining_cooldown() == 0.0
+
+
+def test_config_safe_summary_masks_keys():
+    from app.config import settings
+    summary = settings.get_safe_summary()
+    assert "active_provider" in summary
+    assert "GEMINI_API_KEY" not in summary
+    assert "GROQ_API_KEY" not in summary
