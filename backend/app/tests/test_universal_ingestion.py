@@ -187,3 +187,10 @@ def test_presentation_slide_header():
 def test_pdf_page_marker_14():
     from app.documents.processors.pdf_processor import format_page_marker
     assert format_page_marker(14) == "--- Page 14 ---"
+
+
+def test_docx_table_row_formatting():
+    from app.documents.processors.docx_processor import format_docx_table_row, is_docx_supported
+    assert isinstance(is_docx_supported(), bool)
+    assert format_docx_table_row(["A", "", "  B  "]) == "A | B"
+    assert format_docx_table_row(["", "   "]) == ""
