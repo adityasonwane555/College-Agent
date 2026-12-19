@@ -126,3 +126,14 @@ def test_extract_contact_info_empty():
     from app.documents.extraction import extract_contact_info
     res = extract_contact_info("")
     assert res == {"emails": [], "phones": []}
+
+
+def test_classify_document_admission():
+    doc = ExtractedDocument(
+        filename="adm.txt",
+        file_hash="def",
+        detected_file_type=DocumentType.TXT,
+        title="Admissions",
+        extracted_text="First year admission eligibility and CET code details.",
+    )
+    assert "Admission Notice" in classify_document(doc)
