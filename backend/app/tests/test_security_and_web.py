@@ -108,3 +108,8 @@ def test_get_clean_basename_strips_dirs():
 def test_is_safe_filename_valid_sample_8():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_8.pdf") is True
+
+
+def test_is_safe_filename_valid_sample_12():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("apcoer_doc_12.pdf") is True
