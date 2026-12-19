@@ -182,3 +182,8 @@ def test_presentation_slide_header():
     assert isinstance(is_pptx_installed(), bool)
     assert format_slide_header(1, "Title") == "=== Slide 1: Title ==="
     assert format_slide_header(0, "") == "=== Slide 1: Slide 1 ==="
+
+
+def test_pdf_page_marker_14():
+    from app.documents.processors.pdf_processor import format_page_marker
+    assert format_page_marker(14) == "--- Page 14 ---"
