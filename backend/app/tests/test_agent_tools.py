@@ -114,3 +114,10 @@ def test_college_get_all_tool_names():
     assert "search_faq" in names
     assert "get_department" in names
     assert "get_faculty" in names
+
+
+def test_get_available_tools_sorted():
+    from app.agent.tool_registry import get_available_tools
+    tools = get_available_tools()
+    assert tools == sorted(tools)
+    assert len(tools) >= 8
