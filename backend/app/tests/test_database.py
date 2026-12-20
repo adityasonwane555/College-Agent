@@ -94,3 +94,8 @@ def test_format_citation_reference_truncation():
     cit = CitationModel(source="Doc.pdf", snippet=long_text)
     formatted = format_citation_reference(cit)
     assert formatted.endswith("...")
+
+
+def test_is_database_seeded_bool():
+    from app.database.seed import is_database_seeded
+    assert isinstance(is_database_seeded(), bool)
