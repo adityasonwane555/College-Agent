@@ -246,3 +246,9 @@ def test_extract_temporal_references_multiple():
     text = "Event starts 15th December 2026 and ends 18 December 2026."
     dates = extract_temporal_references(text)
     assert len(dates) == 2
+
+
+def test_is_grounded_consistent():
+    from app.agent.grounding import is_grounded
+    facts = [{"metadata": {"title": "Expo", "date": "18 December 2026", "venue": "Hall A"}}]
+    assert is_grounded("Expo is on 18 December 2026 at Hall A.", facts) is True
