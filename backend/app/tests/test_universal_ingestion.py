@@ -194,3 +194,8 @@ def test_docx_table_row_formatting():
     assert isinstance(is_docx_supported(), bool)
     assert format_docx_table_row(["A", "", "  B  "]) == "A | B"
     assert format_docx_table_row(["", "   "]) == ""
+
+
+def test_pdf_page_marker_6():
+    from app.documents.processors.pdf_processor import format_page_marker
+    assert format_page_marker(6) == "--- Page 6 ---"
