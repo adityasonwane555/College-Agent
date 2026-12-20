@@ -199,3 +199,16 @@ def test_docx_table_row_formatting():
 def test_pdf_page_marker_6():
     from app.documents.processors.pdf_processor import format_page_marker
     assert format_page_marker(6) == "--- Page 6 ---"
+
+
+def test_spreadsheet_helpers():
+    from app.documents.processors.spreadsheet_processor import (
+        detect_delimiter,
+        format_record_sentence,
+        is_openpyxl_installed,
+    )
+    assert isinstance(is_openpyxl_installed(), bool)
+    assert detect_delimiter("tsv") == "\t"
+    assert detect_delimiter(".csv") == ","
+    assert format_record_sentence(2, {"Name": "AI"}) == "Record #2: Name: AI"
+    assert format_record_sentence(3, {"Name": ""}) == ""
