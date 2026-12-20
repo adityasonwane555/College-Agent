@@ -96,3 +96,10 @@ def test_vectorizer_empty_text():
     vec = LocalMultilingualVectorizer().embed_text("   ")
     assert len(vec) == 128
     assert all(v == 0.0 for v in vec)
+
+
+def test_calculate_score_positive_match():
+    from app.documents.retrieval import calculate_score
+    s1 = calculate_score(["library"], "library hours and library rules")
+    s2 = calculate_score(["library"], "canteen menu")
+    assert s1 > s2
