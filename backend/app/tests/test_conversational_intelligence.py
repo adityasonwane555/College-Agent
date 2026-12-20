@@ -252,3 +252,8 @@ def test_is_grounded_consistent():
     from app.agent.grounding import is_grounded
     facts = [{"metadata": {"title": "Expo", "date": "18 December 2026", "venue": "Hall A"}}]
     assert is_grounded("Expo is on 18 December 2026 at Hall A.", facts) is True
+
+
+def test_format_fast_path_summary_empty():
+    from app.agent.fast_path import format_fast_path_summary
+    assert format_fast_path_summary({}) == "No fast-path resolution."
