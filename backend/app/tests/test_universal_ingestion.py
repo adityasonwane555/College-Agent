@@ -212,3 +212,8 @@ def test_spreadsheet_helpers():
     assert detect_delimiter(".csv") == ","
     assert format_record_sentence(2, {"Name": "AI"}) == "Record #2: Name: AI"
     assert format_record_sentence(3, {"Name": ""}) == ""
+
+
+def test_pdf_page_marker_7():
+    from app.documents.processors.pdf_processor import format_page_marker
+    assert format_page_marker(7) == "--- Page 7 ---"
