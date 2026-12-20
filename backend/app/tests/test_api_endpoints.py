@@ -107,3 +107,9 @@ def test_get_announcements_endpoint():
     resp = client.get("/api/announcements")
     assert resp.status_code == 200
     assert isinstance(resp.json(), list)
+
+
+def test_get_hours_endpoint():
+    resp = client.get("/api/hours")
+    assert resp.status_code == 200
+    assert isinstance(resp.json(), list)
