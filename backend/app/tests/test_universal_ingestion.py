@@ -217,3 +217,11 @@ def test_spreadsheet_helpers():
 def test_pdf_page_marker_7():
     from app.documents.processors.pdf_processor import format_page_marker
     assert format_page_marker(7) == "--- Page 7 ---"
+
+
+def test_ingestion_utility_helpers():
+    from app.documents.ingestion import sanitize_section_title, estimate_chunk_count
+    assert sanitize_section_title("## Admissions") == "Admissions"
+    assert sanitize_section_title("   ") == "General"
+    assert estimate_chunk_count("") == 0
+    assert estimate_chunk_count("short note") == 1
