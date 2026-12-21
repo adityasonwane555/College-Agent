@@ -142,3 +142,8 @@ def test_is_https_url_rejects_non_https():
 def test_is_safe_filename_valid_sample_14():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_14.pdf") is True
+
+
+def test_is_safe_filename_valid_sample_9():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("apcoer_doc_9.pdf") is True
