@@ -230,3 +230,11 @@ def test_ingestion_utility_helpers():
 def test_pdf_page_marker_15():
     from app.documents.processors.pdf_processor import format_page_marker
     assert format_page_marker(15) == "--- Page 15 ---"
+
+
+def test_archive_processor_helpers():
+    from app.documents.processors.archive_processor import is_within_archive_limits, format_archive_manifest
+    assert is_within_archive_limits(5, 1024) is True
+    assert is_within_archive_limits(-1, 100) is False
+    text = format_archive_manifest("bundle.zip", [{"name": "doc.txt", "size": 256}], 256)
+    assert "bundle.zip" in text and "doc.txt" in text
