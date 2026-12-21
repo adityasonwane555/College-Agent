@@ -119,3 +119,12 @@ def test_get_events_endpoint():
     resp = client.get("/api/events")
     assert resp.status_code == 200
     assert isinstance(resp.json(), list)
+
+
+def test_system_runtime_stats_endpoint():
+    resp = client.get("/api/system/stats")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert "database" in data
+    assert "vector_store" in data
+    assert "orchestrator" in data
