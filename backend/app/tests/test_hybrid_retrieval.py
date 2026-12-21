@@ -103,3 +103,9 @@ def test_calculate_score_positive_match():
     s1 = calculate_score(["library"], "library hours and library rules")
     s2 = calculate_score(["library"], "canteen menu")
     assert s1 > s2
+
+
+def test_has_sufficient_confidence_threshold():
+    from app.documents.hybrid_retrieval import has_sufficient_confidence
+    assert has_sufficient_confidence([{"fusion_score": 0.05}], min_score=0.2) is False
+    assert has_sufficient_confidence([{"fusion_score": 0.25}], min_score=0.2) is True
