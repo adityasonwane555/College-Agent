@@ -147,3 +147,10 @@ def test_is_safe_filename_valid_sample_14():
 def test_is_safe_filename_valid_sample_9():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_9.pdf") is True
+
+
+def test_extract_url_scheme_empty():
+    from app.security.url_validation import extract_url_scheme
+    assert extract_url_scheme("") == ""
+    assert extract_url_scheme("   ") == ""
+    assert extract_url_scheme("example.com/path") == ""
