@@ -99,3 +99,10 @@ def test_format_citation_reference_truncation():
 def test_is_database_seeded_bool():
     from app.database.seed import is_database_seeded
     assert isinstance(is_database_seeded(), bool)
+
+
+def test_is_valid_priority_case():
+    from app.database.models import is_valid_priority
+    assert is_valid_priority("normal") is True
+    assert is_valid_priority("HIGH") is True
+    assert is_valid_priority("") is False
