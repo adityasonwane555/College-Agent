@@ -257,3 +257,9 @@ def test_is_grounded_consistent():
 def test_format_fast_path_summary_empty():
     from app.agent.fast_path import format_fast_path_summary
     assert format_fast_path_summary({}) == "No fast-path resolution."
+
+
+def test_normalize_date_string_empty():
+    from app.agent.grounding import normalize_date_string
+    assert normalize_date_string("") == ""
+    assert normalize_date_string("1st January 2027") == "1 january 2027"
