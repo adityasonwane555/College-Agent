@@ -130,3 +130,10 @@ def test_sanitize_url_for_display_strips_query():
 def test_is_safe_filename_valid_sample_15():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_15.pdf") is True
+
+
+def test_is_https_url_rejects_non_https():
+    from app.security.url_validation import is_https_url
+    assert is_https_url("http://apcoer.edu.in") is False
+    assert is_https_url("ftp://files.example.com") is False
+    assert is_https_url("") is False
