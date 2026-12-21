@@ -125,3 +125,8 @@ def test_sanitize_url_for_display_strips_query():
     cleaned = sanitize_url_for_display("https://example.com/search?token=secret123&q=test")
     assert cleaned == "https://example.com/search"
     assert "secret123" not in cleaned
+
+
+def test_is_safe_filename_valid_sample_15():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("apcoer_doc_15.pdf") is True
