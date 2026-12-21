@@ -137,3 +137,8 @@ def test_is_https_url_rejects_non_https():
     assert is_https_url("http://apcoer.edu.in") is False
     assert is_https_url("ftp://files.example.com") is False
     assert is_https_url("") is False
+
+
+def test_is_safe_filename_valid_sample_14():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("apcoer_doc_14.pdf") is True
