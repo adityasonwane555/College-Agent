@@ -159,3 +159,17 @@ def test_extract_url_scheme_empty():
 def test_is_safe_filename_valid_sample_7():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_7.pdf") is True
+
+
+def test_active_token_count_tracking():
+    from app.security.authentication import (
+        authenticate_admin,
+        revoke_admin_token,
+        get_active_token_count,
+    )
+    from app.config import settings
+    before = get_active_token_count()
+    tok = authenticate_admin(settings.ADMIN_USERNAME, settings.ADMIN_PASSWORD)
+    assert get_active_token_count() >= before + 1
+    assert revoke_admin_token(tok) is True
+    assert revoke_admin_token(tok) is False
