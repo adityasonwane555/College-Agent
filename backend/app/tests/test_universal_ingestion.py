@@ -243,3 +243,10 @@ def test_archive_processor_helpers():
 def test_pdf_page_marker_8():
     from app.documents.processors.pdf_processor import format_page_marker
     assert format_page_marker(8) == "--- Page 8 ---"
+
+
+def test_clean_file_extension_variants():
+    from app.documents.processors.base import clean_file_extension
+    assert clean_file_extension("Report.PDF") == "pdf"
+    assert clean_file_extension(".yaml") == "yaml"
+    assert clean_file_extension("") == ""
