@@ -273,3 +273,10 @@ def test_compute_grounding_confidence_floor():
 def test_is_college_specific_intent_empty():
     from app.agent.router import is_college_specific_intent
     assert is_college_specific_intent("") is False
+
+
+def test_seed_facts_summary_structure():
+    from app.agent.prompts import get_seed_facts_summary
+    facts = get_seed_facts_summary()
+    assert facts["dte_code"] == 6794
+    assert len(facts["departments"]) >= 6
