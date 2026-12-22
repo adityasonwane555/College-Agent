@@ -263,3 +263,8 @@ def test_normalize_date_string_empty():
     from app.agent.grounding import normalize_date_string
     assert normalize_date_string("") == ""
     assert normalize_date_string("1st January 2027") == "1 january 2027"
+
+
+def test_compute_grounding_confidence_floor():
+    from app.agent.grounding import compute_grounding_confidence
+    assert compute_grounding_confidence(["a", "b", "c", "d", "e"]) == 0.0
