@@ -268,3 +268,8 @@ def test_normalize_date_string_empty():
 def test_compute_grounding_confidence_floor():
     from app.agent.grounding import compute_grounding_confidence
     assert compute_grounding_confidence(["a", "b", "c", "d", "e"]) == 0.0
+
+
+def test_is_college_specific_intent_empty():
+    from app.agent.router import is_college_specific_intent
+    assert is_college_specific_intent("") is False
