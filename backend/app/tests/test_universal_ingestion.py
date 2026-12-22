@@ -238,3 +238,8 @@ def test_archive_processor_helpers():
     assert is_within_archive_limits(-1, 100) is False
     text = format_archive_manifest("bundle.zip", [{"name": "doc.txt", "size": 256}], 256)
     assert "bundle.zip" in text and "doc.txt" in text
+
+
+def test_pdf_page_marker_8():
+    from app.documents.processors.pdf_processor import format_page_marker
+    assert format_page_marker(8) == "--- Page 8 ---"
