@@ -106,3 +106,11 @@ def test_is_valid_priority_case():
     assert is_valid_priority("normal") is True
     assert is_valid_priority("HIGH") is True
     assert is_valid_priority("") is False
+
+
+def test_repository_get_database_stats_keys(tmp_path):
+    r = DatabaseRepository(str(tmp_path / "stats_keys.db"))
+    stats = r.get_database_stats()
+    assert "faqs" in stats
+    assert "departments" in stats
+    assert "documents" in stats
