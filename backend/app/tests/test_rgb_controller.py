@@ -154,3 +154,8 @@ def test_ipv4_validator_host_113():
 def test_ipv4_validator_host_112():
     from app.hardware.esp32_client import is_valid_ipv4_address
     assert is_valid_ipv4_address("192.168.1.112") is True
+
+
+def test_format_audio_stream_endpoint_slashes():
+    from app.hardware.esp32_client import format_audio_stream_endpoint
+    assert format_audio_stream_endpoint("http://buddy.local///") == "http://buddy.local/audio/stream"
