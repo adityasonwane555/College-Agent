@@ -121,3 +121,9 @@ def test_get_available_tools_sorted():
     tools = get_available_tools()
     assert tools == sorted(tools)
     assert len(tools) >= 8
+
+
+def test_is_college_tool_empty():
+    from app.tools.college_tools import is_college_tool
+    assert is_college_tool("") is False
+    assert is_college_tool("unknown") is False
