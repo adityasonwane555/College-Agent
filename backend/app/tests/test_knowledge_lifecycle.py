@@ -118,3 +118,12 @@ def test_is_text_document_formats():
     assert is_text_document(DocumentType.CODE) is True
     assert is_text_document(DocumentType.HTML) is True
     assert is_text_document(DocumentType.AUDIO) is False
+
+
+def test_cosine_similarity_edge_cases():
+    from app.documents.vector_store import cosine_similarity, is_normalized_vector
+    assert cosine_similarity([], []) == 0.0
+    assert cosine_similarity([1.0], [1.0, 2.0]) == 0.0
+    assert cosine_similarity([0.0, 0.0], [1.0, 0.0]) == 0.0
+    assert is_normalized_vector([]) is False
+    assert is_normalized_vector([3.0, 4.0]) is False
