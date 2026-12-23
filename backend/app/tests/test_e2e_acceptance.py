@@ -342,3 +342,8 @@ def test_audio_duration_clip_225s():
     from app.voice.audio_utils import format_audio_duration
     mins, secs = divmod(225, 60)
     assert format_audio_duration(225) == f"{mins:02d}:{secs:02d}"
+
+
+def test_api_package_exports_router():
+    import app.api as api_pkg
+    assert hasattr(api_pkg, "router")
