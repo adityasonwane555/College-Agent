@@ -173,3 +173,9 @@ def test_active_token_count_tracking():
     assert get_active_token_count() >= before + 1
     assert revoke_admin_token(tok) is True
     assert revoke_admin_token(tok) is False
+
+
+def test_is_token_active_empty_input():
+    from app.security.authentication import is_token_active
+    assert is_token_active("") is False
+    assert is_token_active("nonexistent-bearer-token") is False
