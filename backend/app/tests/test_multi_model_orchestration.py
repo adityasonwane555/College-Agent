@@ -104,3 +104,18 @@ def test_config_safe_summary_masks_keys():
     assert "active_provider" in summary
     assert "GEMINI_API_KEY" not in summary
     assert "GROQ_API_KEY" not in summary
+
+
+def test_groq_cooldown_helpers():
+    from app.services.groq_service import (
+        set_rate_limit_cooldown,
+        reset_groq_quota,
+        get_groq_remaining_cooldown,
+        is_groq_rate_limited,
+    )
+    set_rate_limit_cooldown(5.0)
+    assert is_groq_rate_limited() is True
+    assert get_groq_remaining_cooldown() > 0.0
+    reset_groq_quota()
+    assert is_groq_rate_limited() is False
+    assert get_groq_remaining_cooldown() == 0.0
