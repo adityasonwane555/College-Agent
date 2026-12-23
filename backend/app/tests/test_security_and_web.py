@@ -184,3 +184,9 @@ def test_is_token_active_empty_input():
 def test_is_web_search_available_bool():
     from app.tools.web_tools import is_web_search_available
     assert isinstance(is_web_search_available(), bool)
+
+
+def test_sanitize_filename_removes_hidden_dot():
+    from app.security.file_validation import sanitize_filename
+    res = sanitize_filename(".env")
+    assert not res.startswith(".")
