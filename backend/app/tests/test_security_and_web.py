@@ -179,3 +179,8 @@ def test_is_token_active_empty_input():
     from app.security.authentication import is_token_active
     assert is_token_active("") is False
     assert is_token_active("nonexistent-bearer-token") is False
+
+
+def test_is_web_search_available_bool():
+    from app.tools.web_tools import is_web_search_available
+    assert isinstance(is_web_search_available(), bool)
