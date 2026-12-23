@@ -128,3 +128,9 @@ def test_system_runtime_stats_endpoint():
     assert "database" in data
     assert "vector_store" in data
     assert "orchestrator" in data
+
+
+def test_get_departments_endpoint():
+    resp = client.get("/api/departments")
+    assert resp.status_code == 200
+    assert isinstance(resp.json(), list)
