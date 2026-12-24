@@ -264,3 +264,8 @@ def test_code_processor_helpers():
     assert detect_code_language("file.unknownext") == "source_code"
     syms = extract_code_symbols("def foo():\n    pass\nconst x = 1")
     assert len(syms) == 2
+
+
+def test_pdf_page_marker_18():
+    from app.documents.processors.pdf_processor import format_page_marker
+    assert format_page_marker(18) == "--- Page 18 ---"
