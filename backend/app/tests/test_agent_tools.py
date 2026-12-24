@@ -127,3 +127,8 @@ def test_is_college_tool_empty():
     from app.tools.college_tools import is_college_tool
     assert is_college_tool("") is False
     assert is_college_tool("unknown") is False
+
+
+def test_is_coroutine_tool_unknown():
+    from app.agent.tool_registry import is_coroutine_tool
+    assert is_coroutine_tool("nope") is False
