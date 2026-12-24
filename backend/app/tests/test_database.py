@@ -114,3 +114,12 @@ def test_repository_get_database_stats_keys(tmp_path):
     assert "faqs" in stats
     assert "departments" in stats
     assert "documents" in stats
+
+
+def test_format_citation_reference_full():
+    from app.database.models import CitationModel, format_citation_reference
+    cit = CitationModel(source="Handbook.pdf", page=7, section="Fees", snippet="Fee payment rules.")
+    formatted = format_citation_reference(cit)
+    assert "Handbook.pdf" in formatted
+    assert "p. 7" in formatted
+    assert "Fees" in formatted
