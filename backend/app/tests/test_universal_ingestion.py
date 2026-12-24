@@ -250,3 +250,17 @@ def test_clean_file_extension_variants():
     assert clean_file_extension("Report.PDF") == "pdf"
     assert clean_file_extension(".yaml") == "yaml"
     assert clean_file_extension("") == ""
+
+
+def test_code_processor_helpers():
+    from app.documents.processors.code_processor import (
+        is_supported_code_extension,
+        detect_code_language,
+        extract_code_symbols,
+    )
+    assert is_supported_code_extension(".tsx") is True
+    assert detect_code_language("main.py") == "python"
+    assert detect_code_language("firmware.ino") == "arduino"
+    assert detect_code_language("file.unknownext") == "source_code"
+    syms = extract_code_symbols("def foo():\n    pass\nconst x = 1")
+    assert len(syms) == 2
