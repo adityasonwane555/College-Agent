@@ -134,3 +134,12 @@ def test_get_departments_endpoint():
     resp = client.get("/api/departments")
     assert resp.status_code == 200
     assert isinstance(resp.json(), list)
+
+
+def test_public_config_endpoint():
+    resp = client.get("/api/config")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert "model_name" in data
+    assert "stt_model" in data
+    assert "gemini_api_key" not in str(data).lower()
