@@ -280,3 +280,8 @@ def test_seed_facts_summary_structure():
     facts = get_seed_facts_summary()
     assert facts["dte_code"] == 6794
     assert len(facts["departments"]) >= 6
+
+
+def test_is_fast_path_query_skips_intro():
+    from app.agent.fast_path import is_fast_path_query
+    assert is_fast_path_query("My name is Aditya") is False
