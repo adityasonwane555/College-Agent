@@ -347,3 +347,13 @@ def test_audio_duration_clip_225s():
 def test_api_package_exports_router():
     import app.api as api_pkg
     assert hasattr(api_pkg, "router")
+
+
+def test_is_valid_wav_header(tmp_path):
+    from app.voice.audio_utils import is_valid_wav_header
+    bad = tmp_path / "bad.wav"
+    bad.write_bytes(b"NOTAWAVFILE12345")
+    assert is_valid_wav_header(bad) is False
+    good = tmp_path / "good.wav"
+    good.write_bytes(b"RIFF\x24\x00\x00\x00WAVEfmt ")
+    assert is_valid_wav_header(good) is True
