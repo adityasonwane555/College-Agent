@@ -123,3 +123,10 @@ def test_format_citation_reference_full():
     assert "Handbook.pdf" in formatted
     assert "p. 7" in formatted
     assert "Fees" in formatted
+
+
+def test_system_metric_model_defaults():
+    from app.database.models import SystemMetricModel
+    m = SystemMetricModel(metric_name="latency_ms", metric_value=42.5)
+    assert m.category == "performance"
+    assert m.unit == ""
