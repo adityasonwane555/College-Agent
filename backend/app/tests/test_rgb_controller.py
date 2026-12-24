@@ -164,3 +164,8 @@ def test_format_audio_stream_endpoint_slashes():
 def test_ipv4_validator_host_109():
     from app.hardware.esp32_client import is_valid_ipv4_address
     assert is_valid_ipv4_address("192.168.1.109") is True
+
+
+def test_ipv4_validator_host_114():
+    from app.hardware.esp32_client import is_valid_ipv4_address
+    assert is_valid_ipv4_address("192.168.1.114") is True
