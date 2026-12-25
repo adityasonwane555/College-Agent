@@ -363,3 +363,10 @@ def test_audio_duration_clip_180s():
     from app.voice.audio_utils import format_audio_duration
     mins, secs = divmod(180, 60)
     assert format_audio_duration(180) == f"{mins:02d}:{secs:02d}"
+
+
+def test_processors_package_exports():
+    import app.documents.processors as proc_pkg
+    assert hasattr(proc_pkg, "BaseProcessor")
+    assert hasattr(proc_pkg, "ProcessorRegistry")
+    assert hasattr(proc_pkg, "processor_registry")
