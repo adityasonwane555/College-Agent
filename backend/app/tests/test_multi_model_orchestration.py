@@ -119,3 +119,15 @@ def test_groq_cooldown_helpers():
     reset_groq_quota()
     assert is_groq_rate_limited() is False
     assert get_groq_remaining_cooldown() == 0.0
+
+
+def test_format_provider_health_summary():
+    from app.services.unified_provider import ProviderHealth, format_provider_health_summary
+    assert "No provider" in format_provider_health_summary({})
+    hmap = {
+        "gemini": ProviderHealth(provider="gemini", is_available=True, model_name="g"),
+        "groq": ProviderHealth(provider="groq", is_available=False, model_name="q"),
+    }
+    summary = format_provider_health_summary(hmap)
+    assert "gemini: UP" in summary
+    assert "groq: DOWN" in summary
