@@ -130,3 +130,9 @@ def test_system_metric_model_defaults():
     m = SystemMetricModel(metric_name="latency_ms", metric_value=42.5)
     assert m.category == "performance"
     assert m.unit == ""
+
+
+def test_announcement_model_default_priority():
+    from app.database.models import AnnouncementModel
+    a = AnnouncementModel(title="T", content="C", date_posted="2026-12-16")
+    assert a.priority == "Normal"
