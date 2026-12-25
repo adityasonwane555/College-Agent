@@ -276,3 +276,8 @@ def test_text_processor_markdown_helpers():
     assert is_markdown_heading("# Heading") is True
     assert is_markdown_heading("Plain line") is False
     assert clean_markdown_formatting("`code` **text**") == "code text"
+
+
+def test_pdf_page_marker_12():
+    from app.documents.processors.pdf_processor import format_page_marker
+    assert format_page_marker(12) == "--- Page 12 ---"
