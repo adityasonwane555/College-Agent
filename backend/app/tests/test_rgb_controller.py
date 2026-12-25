@@ -169,3 +169,8 @@ def test_ipv4_validator_host_109():
 def test_ipv4_validator_host_114():
     from app.hardware.esp32_client import is_valid_ipv4_address
     assert is_valid_ipv4_address("192.168.1.114") is True
+
+
+def test_ipv4_validator_host_104():
+    from app.hardware.esp32_client import is_valid_ipv4_address
+    assert is_valid_ipv4_address("192.168.1.104") is True
