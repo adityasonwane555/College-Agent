@@ -357,3 +357,9 @@ def test_is_valid_wav_header(tmp_path):
     good = tmp_path / "good.wav"
     good.write_bytes(b"RIFF\x24\x00\x00\x00WAVEfmt ")
     assert is_valid_wav_header(good) is True
+
+
+def test_audio_duration_clip_180s():
+    from app.voice.audio_utils import format_audio_duration
+    mins, secs = divmod(180, 60)
+    assert format_audio_duration(180) == f"{mins:02d}:{secs:02d}"
