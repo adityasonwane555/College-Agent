@@ -136,3 +136,12 @@ def test_announcement_model_default_priority():
     from app.database.models import AnnouncementModel
     a = AnnouncementModel(title="T", content="C", date_posted="2026-12-16")
     assert a.priority == "Normal"
+
+
+def test_document_metadata_model_defaults():
+    from app.database.models import DocumentMetadataModel
+    dm = DocumentMetadataModel(
+        filename="a.pdf", title="A", total_pages=1, uploaded_at="2026-12-16", chunk_count=1
+    )
+    assert dm.status == "approved"
+    assert dm.version == 1
