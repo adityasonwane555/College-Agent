@@ -143,3 +143,10 @@ def test_public_config_endpoint():
     assert "model_name" in data
     assert "stt_model" in data
     assert "gemini_api_key" not in str(data).lower()
+
+
+def test_root_info_endpoint():
+    resp = client.get("/")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert "service" in data or "message" in data or "status" in data
