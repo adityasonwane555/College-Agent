@@ -195,3 +195,8 @@ def test_sanitize_filename_removes_hidden_dot():
 def test_is_safe_filename_valid_sample_4():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_4.pdf") is True
+
+
+def test_is_safe_filename_valid_sample_2():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("apcoer_doc_2.pdf") is True
