@@ -132,3 +132,8 @@ def test_is_college_tool_empty():
 def test_is_coroutine_tool_unknown():
     from app.agent.tool_registry import is_coroutine_tool
     assert is_coroutine_tool("nope") is False
+
+
+def test_get_tool_parameter_names_unknown():
+    from app.agent.tool_registry import get_tool_parameter_names
+    assert get_tool_parameter_names("nope") == []
