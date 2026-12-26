@@ -131,3 +131,9 @@ def test_format_provider_health_summary():
     summary = format_provider_health_summary(hmap)
     assert "gemini: UP" in summary
     assert "groq: DOWN" in summary
+
+
+def test_is_qwen_model_empty():
+    from app.services.ollama_service import is_qwen_model
+    assert is_qwen_model("") is False
+    assert is_qwen_model("Qwen2.5:7b") is True
