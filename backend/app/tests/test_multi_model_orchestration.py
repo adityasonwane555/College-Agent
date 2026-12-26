@@ -137,3 +137,10 @@ def test_is_qwen_model_empty():
     from app.services.ollama_service import is_qwen_model
     assert is_qwen_model("") is False
     assert is_qwen_model("Qwen2.5:7b") is True
+
+
+def test_provider_reset_breaker():
+    provider_manager.trip_breaker("groq", cooldown_seconds=30.0)
+    assert provider_manager.is_breaker_open("groq") is True
+    provider_manager.reset_breaker("groq")
+    assert provider_manager.is_breaker_open("groq") is False
