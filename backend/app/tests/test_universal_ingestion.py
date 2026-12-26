@@ -309,3 +309,8 @@ def test_structured_json_validator():
     assert is_valid_json_string('{"ok": true}') is True
     assert is_valid_json_string("{bad json") is False
     assert is_valid_json_string("") is False
+
+
+def test_pdf_page_marker_19():
+    from app.documents.processors.pdf_processor import format_page_marker
+    assert format_page_marker(19) == "--- Page 19 ---"
