@@ -148,3 +148,8 @@ def test_orchestrator_status_keys():
     status = orchestrator.get_status()
     assert "active_sessions" in status
     assert "max_history_per_session" in status
+
+
+def test_orchestrator_active_session_count():
+    from app.agent.orchestrator import get_active_session_count
+    assert get_active_session_count() >= 0
