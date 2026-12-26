@@ -220,3 +220,8 @@ def test_is_safe_url_blocks_private_ip():
 def test_is_safe_filename_valid_sample_13():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_13.pdf") is True
+
+
+def test_is_safe_filename_valid_sample_6():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("apcoer_doc_6.pdf") is True
