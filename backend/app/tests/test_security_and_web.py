@@ -215,3 +215,8 @@ def test_is_safe_url_blocks_private_ip():
     ok, msg = is_safe_url("http://192.168.1.10/admin")
     assert ok is False
     assert msg
+
+
+def test_is_safe_filename_valid_sample_13():
+    from app.security.file_validation import is_safe_filename
+    assert is_safe_filename("apcoer_doc_13.pdf") is True
