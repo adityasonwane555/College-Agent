@@ -151,3 +151,15 @@ def test_format_event_summary_with_deadline():
     summary = format_event_summary(ev)
     assert "Registration Required" in summary
     assert "2026-12-20" in summary
+
+
+def test_extract_event_empty_text():
+    from app.documents.extraction import extract_event_from_document
+    doc = ExtractedDocument(
+        filename="empty.txt",
+        file_hash="000",
+        detected_file_type=DocumentType.TXT,
+        title="Empty",
+        extracted_text="",
+    )
+    assert extract_event_from_document(doc) is None
