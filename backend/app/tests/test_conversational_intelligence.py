@@ -292,3 +292,11 @@ def test_system_prompt_contains_apcoer():
     prompt = get_system_prompt()
     assert "APCOER" in prompt
     assert len(prompt) > 200
+
+
+def test_format_fast_path_summary_preview():
+    from app.agent.fast_path import format_fast_path_summary
+    res = {"response": "Welcome to APCOER Pune!", "citations": [1, 2]}
+    out = format_fast_path_summary(res)
+    assert "2 citations" in out
+    assert "Welcome to APCOER" in out
