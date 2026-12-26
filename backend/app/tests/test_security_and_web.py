@@ -200,3 +200,11 @@ def test_is_safe_filename_valid_sample_4():
 def test_is_safe_filename_valid_sample_2():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_2.pdf") is True
+
+
+def test_is_external_http_url_schemes():
+    from app.tools.web_tools import is_external_http_url
+    assert is_external_http_url("http://example.com") is True
+    assert is_external_http_url("HTTPS://example.com") is True
+    assert is_external_http_url("file:///etc/passwd") is False
+    assert is_external_http_url("") is False
