@@ -142,3 +142,9 @@ def test_get_tool_parameter_names_unknown():
 def test_get_tool_schema_missing():
     from app.agent.tool_registry import get_tool_schema
     assert get_tool_schema("does_not_exist_tool") is None
+
+
+def test_orchestrator_status_keys():
+    status = orchestrator.get_status()
+    assert "active_sessions" in status
+    assert "max_history_per_session" in status
