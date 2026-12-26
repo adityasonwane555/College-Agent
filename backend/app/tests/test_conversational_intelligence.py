@@ -285,3 +285,10 @@ def test_seed_facts_summary_structure():
 def test_is_fast_path_query_skips_intro():
     from app.agent.fast_path import is_fast_path_query
     assert is_fast_path_query("My name is Aditya") is False
+
+
+def test_system_prompt_contains_apcoer():
+    from app.agent.prompts import get_system_prompt
+    prompt = get_system_prompt()
+    assert "APCOER" in prompt
+    assert len(prompt) > 200
