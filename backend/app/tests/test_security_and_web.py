@@ -208,3 +208,10 @@ def test_is_external_http_url_schemes():
     assert is_external_http_url("HTTPS://example.com") is True
     assert is_external_http_url("file:///etc/passwd") is False
     assert is_external_http_url("") is False
+
+
+def test_is_safe_url_blocks_private_ip():
+    from app.security.url_validation import is_safe_url
+    ok, msg = is_safe_url("http://192.168.1.10/admin")
+    assert ok is False
+    assert msg
