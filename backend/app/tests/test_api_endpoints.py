@@ -150,3 +150,8 @@ def test_root_info_endpoint():
     assert resp.status_code == 200
     data = resp.json()
     assert "service" in data or "message" in data or "status" in data
+
+
+def test_admin_faq_requires_auth():
+    resp = client.post("/api/admin/faq", json={"question": "Q", "answer": "A", "category": "General"})
+    assert resp.status_code in (401, 403)
