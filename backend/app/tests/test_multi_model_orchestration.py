@@ -144,3 +144,10 @@ def test_provider_reset_breaker():
     assert provider_manager.is_breaker_open("groq") is True
     provider_manager.reset_breaker("groq")
     assert provider_manager.is_breaker_open("groq") is False
+
+
+def test_get_groq_status_keys():
+    from app.services.groq_service import get_groq_status
+    st = get_groq_status()
+    assert isinstance(st, dict)
+    assert "available" in st or "enabled" in st or "model" in st
