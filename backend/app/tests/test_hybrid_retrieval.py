@@ -109,3 +109,9 @@ def test_has_sufficient_confidence_threshold():
     from app.documents.hybrid_retrieval import has_sufficient_confidence
     assert has_sufficient_confidence([{"fusion_score": 0.05}], min_score=0.2) is False
     assert has_sufficient_confidence([{"fusion_score": 0.25}], min_score=0.2) is True
+
+
+def test_is_search_query_relevant_blank():
+    from app.documents.retrieval import is_search_query_relevant
+    assert is_search_query_relevant("") is False
+    assert is_search_query_relevant("   ") is False
