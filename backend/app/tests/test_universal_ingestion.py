@@ -296,3 +296,8 @@ def test_pdf_page_marker_17():
 def test_pdf_page_marker_11():
     from app.documents.processors.pdf_processor import format_page_marker
     assert format_page_marker(11) == "--- Page 11 ---"
+
+
+def test_pdf_page_marker_9():
+    from app.documents.processors.pdf_processor import format_page_marker
+    assert format_page_marker(9) == "--- Page 9 ---"
