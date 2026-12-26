@@ -127,3 +127,9 @@ def test_cosine_similarity_edge_cases():
     assert cosine_similarity([0.0, 0.0], [1.0, 0.0]) == 0.0
     assert is_normalized_vector([]) is False
     assert is_normalized_vector([3.0, 4.0]) is False
+
+
+def test_is_supported_mime_type_normalization():
+    from app.documents.lifecycle import is_supported_mime_type
+    assert is_supported_mime_type("  TEXT/PLAIN ") is True
+    assert is_supported_mime_type("") is False
