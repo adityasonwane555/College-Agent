@@ -225,3 +225,11 @@ def test_is_safe_filename_valid_sample_13():
 def test_is_safe_filename_valid_sample_6():
     from app.security.file_validation import is_safe_filename
     assert is_safe_filename("apcoer_doc_6.pdf") is True
+
+
+def test_is_safe_url_blocks_invalid_schemes():
+    from app.security.url_validation import is_safe_url
+    ok1, _ = is_safe_url("file:///etc/passwd")
+    ok2, _ = is_safe_url("gopher://127.0.0.1:70/")
+    assert ok1 is False
+    assert ok2 is False
