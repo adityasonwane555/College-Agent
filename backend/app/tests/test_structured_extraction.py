@@ -111,6 +111,8 @@ def test_extraction_contact_and_summary_helpers():
 
 
 def test_classify_document_general_fallback():
+    from app.documents.common import ExtractedDocument, DocumentType
+    from app.documents.extraction import classify_document
     doc = ExtractedDocument(
         filename="notes.txt",
         file_hash="abc",
@@ -129,6 +131,8 @@ def test_extract_contact_info_empty():
 
 
 def test_classify_document_admission():
+    from app.documents.common import ExtractedDocument, DocumentType
+    from app.documents.extraction import classify_document
     doc = ExtractedDocument(
         filename="adm.txt",
         file_hash="def",
@@ -154,6 +158,7 @@ def test_format_event_summary_with_deadline():
 
 
 def test_extract_event_empty_text():
+    from app.documents.common import ExtractedDocument, DocumentType
     from app.documents.extraction import extract_event_from_document
     doc = ExtractedDocument(
         filename="empty.txt",
@@ -166,6 +171,8 @@ def test_extract_event_empty_text():
 
 
 def test_classify_document_exam():
+    from app.documents.common import ExtractedDocument, DocumentType
+    from app.documents.extraction import classify_document
     doc = ExtractedDocument(
         filename="exam.txt",
         file_hash="ghi",
