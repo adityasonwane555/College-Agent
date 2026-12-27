@@ -174,3 +174,11 @@ def test_classify_document_exam():
         extracted_text="SPPU exam timetable and hall ticket instructions.",
     )
     assert "Examination Schedule" in classify_document(doc)
+
+
+def test_format_chunk_preview_truncation():
+    from app.documents.common import ExtractedChunk, format_chunk_preview
+    ch = ExtractedChunk(chunk_index=1, page_number=3, section_title="Intro", content="word " * 50)
+    prev = format_chunk_preview(ch, max_length=40)
+    assert prev.startswith("[p.3 | Intro]")
+    assert prev.endswith("...")
