@@ -86,8 +86,8 @@ def test_is_safe_filename_valid_sample_3():
 
 def test_redact_secrets_masks_api_key():
     from app.security.file_validation import redact_secrets
-    redacted, warnings = redact_secrets("key=sk-1234567890abcdefghijklmnop")
-    assert "sk-1234567890abcdefghijklmnop" not in redacted
+    redacted, warnings = redact_secrets("key=sk-1234567890abcdefghijklmnopqrstuvwxyz123456")
+    assert "sk-1234567890abcdefghijklmnopqrstuvwxyz123456" not in redacted
     assert len(warnings) >= 1
 
 
