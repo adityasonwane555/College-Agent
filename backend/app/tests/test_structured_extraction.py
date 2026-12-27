@@ -163,3 +163,14 @@ def test_extract_event_empty_text():
         extracted_text="",
     )
     assert extract_event_from_document(doc) is None
+
+
+def test_classify_document_exam():
+    doc = ExtractedDocument(
+        filename="exam.txt",
+        file_hash="ghi",
+        detected_file_type=DocumentType.TXT,
+        title="Exams",
+        extracted_text="SPPU exam timetable and hall ticket instructions.",
+    )
+    assert "Examination Schedule" in classify_document(doc)
