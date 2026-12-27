@@ -104,19 +104,19 @@ def test_health_endpoint_structure():
 
 
 def test_get_announcements_endpoint():
-    resp = client.get("/api/announcements")
+    resp = client.get("/api/college/announcements")
     assert resp.status_code == 200
     assert isinstance(resp.json(), list)
 
 
 def test_get_hours_endpoint():
-    resp = client.get("/api/hours")
+    resp = client.get("/api/college/hours")
     assert resp.status_code == 200
     assert isinstance(resp.json(), list)
 
 
 def test_get_events_endpoint():
-    resp = client.get("/api/events")
+    resp = client.get("/api/college/events")
     assert resp.status_code == 200
     assert isinstance(resp.json(), list)
 
@@ -131,7 +131,7 @@ def test_system_runtime_stats_endpoint():
 
 
 def test_get_departments_endpoint():
-    resp = client.get("/api/departments")
+    resp = client.get("/api/college/departments")
     assert resp.status_code == 200
     assert isinstance(resp.json(), list)
 
@@ -149,7 +149,7 @@ def test_root_info_endpoint():
     resp = client.get("/")
     assert resp.status_code == 200
     data = resp.json()
-    assert "service" in data or "message" in data or "status" in data
+    assert "system" in data and "version" in data
 
 
 def test_admin_faq_requires_auth():
